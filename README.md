@@ -7,7 +7,7 @@ The **Cryptocurrency Trading Simulator** allows users to simulate buying and sel
 
 ### Who will use it?
 This application is designed for anyone interested in learning about cryptocurrency trading without financial risk.  
-- **Beginners** can use it to grasp market dynamics.  
+- **Beginners** can use it to better understand cryptocurrency dynamics.  
 - **Experienced traders** can test and optimize their strategies in a simulated environment.  
 
 ### Why is this project of interest to me?
