@@ -1,10 +1,7 @@
-# My Personal Project
+# Cryptocurrency Trading Simulator
 
-## A subtitle
+## Overview
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+The **Cryptocurrency Trading Simulator** allows users to simulate buying and selling cryptocurrencies in a dynamic market. Users can manage a virtual portfolio, analyze price trends, and make strategic trading decisions. The application will provide statistical insights, such as volatility, to help users refine their trading strategies and understand market behavior. Designed for anyone interested in learning about cryptocurrency trading without financial risk, beginners can use it to grasp market dynamics, while experienced traders can test and optimize their strategies in a simulated environment.
 
-An example of text with **bold** and *italic* fonts.  
+As someone interested in pursuing a career in **quantitative finance**, this project will provide valuable experience in calculating key financial metrics using **Java**. Additionally, since cryptocurrency is a rapidly growing asset class and an area I am less familiar with compared to traditional finance, this simulator will be an excellent tool for exploring market behavior and trading strategies. The high volatility and unpredictability of cryptocurrency markets will also make the simulation more engaging and challenging than a typical stock market.
