@@ -1,35 +1,67 @@
 package model;
 
+import java.util.List;
+import java.util.ArrayList;
+
 public class Crypto {
-    // Requires: price > 0
-    // Effects: initializes a cryptocurrency with the given attributes
+
+    private String symbol;
+    private String name;
+    private double price;
+    private List<Double> dailyValues;
+
+    // REQUIRES: price > 0
+    // EFFECTS: initializes a cryptocurrency
     public Crypto(String name, String symbol, double price) {
+        this.symbol = symbol;
+        this.name = name;
+        this.dailyValues = new ArrayList<>();
+        setPrice(price);
     }
 
-    // Effects: returns the name of the cryptocurrency
+    // EFFECTS: returns the name of the cryptocurrency
     public String getName() {
-        return null;
+        return name;
     }
 
-    // Effects: returns the ticker symbol
+    // EFFECTS: returns the ticker symbol
     public String getSymbol() {
-        return null;
+        return symbol;
     }
 
-    // Effects: returns the current price.
+    // EFFECTS: returns the current price.
     public double getPrice() {
-        return 0;
+        return price;
     }
 
-    // Requires: newPrice > 0
-    // Modifies: this
-    // Effects: updates the current price of the cryptocurrency.
+    //EFFECTS: return historical daily values
+    public List<Double> getDailyValues() {
+        return dailyValues;
+    }
+
+    // REQUIRES: newPrice > 0
+    // MODIFIES: this
+    // EFFECTS: updates the current price of the cryptocurrency.
     public void setPrice(double newPrice) {
+        this.price = newPrice;
+        addDailyValue(newPrice);
     }
 
-    // Effects: returns statistics for this cryptocurrency.
-    public String getStatistics() {
-        return null;
+    // REQUIRES: newPrice > 0
+    // MODIFIES: this
+    // EFFECTS: adds newPrice to the crypto's historical daily values
+    public void addDailyValue(double newPrice) {
+        dailyValues.add(newPrice);
     }
+
+    // EFFECTS: calculates and returns the 24-hour price change
+    public double calculateDailyPriceChange() {
+        if (dailyValues.size() > 1) {
+            double previousPrice = dailyValues.get(dailyValues.size() - 2);
+            return ((price - previousPrice) / previousPrice) * 100;
+        }
+        return 0.0;
+    }
+
     
 }
