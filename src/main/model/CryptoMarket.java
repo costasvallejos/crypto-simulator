@@ -28,4 +28,10 @@ public class CryptoMarket {
     public List<Crypto> getAllCryptos() {
         return null;
     }
+
+    // Effects: returns statistics for the given cryptocurrency symbol
+    public String getCryptoStatistics(String symbol) {
+        return null;
+    }
+
 }

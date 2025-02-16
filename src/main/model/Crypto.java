@@ -26,5 +26,10 @@ public class Crypto {
     // Effects: updates the current price of the cryptocurrency.
     public void setPrice(double newPrice) {
     }
+
+    // Effects: returns statistics for this cryptocurrency.
+    public String getStatistics() {
+        return null;
+    }
     
 }

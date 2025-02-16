@@ -3,6 +3,7 @@ package model;
 import java.util.List;
 
 public class TransactionHistory {
+    
     // Effects: initializes an empty transaction history
     public TransactionHistory() {
     }
