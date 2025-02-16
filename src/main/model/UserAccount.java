@@ -10,28 +10,36 @@ public class UserAccount {
 
     // Requires: amount > 0
     // Modifies: this
-    // Effects: adds given amount to the user's balance
-    public void deposit(double amount) {
+    // Effects: adds given amount to the user's balance,
+    // returns true if successful, false otherwise.
+    public boolean deposit(double amount) {
+        return false;
     }
 
     // Requires: amount > 0
     // Modifies: this
-    // Effects: deducts the given amount from the user's balance
-    public void withdraw(double amount) {
+    // Effects: deducts the given amount from the user's balance,
+    // returns true if successful, false otherwise.
+    public boolean withdraw(double amount) {
+        return false;
     }
 
-    // Requires: amount > 0 && user has enough balance to buy at current market price
+    // Requires: amount > 0
     // Modifies: this
-    // Effects: buys the specified amount of the given cryptocurrency at market price 
-    //          and records the transaction
-    public void buyCrypto(Crypto crypto, double amount) {
+    // Effects: buys the specified amount of the given cryptocurrency at market price,  
+    // updates the user's holdings, records the transaction, 
+    //and returns true if successful, false otherwise.
+    public boolean buyCrypto(Crypto crypto, double amount) {
+        return false;
     }
 
-    // Requires: amount > 0 && user owns at least the specified amount of the given cryptocurrency
-    // Modifies: this
-    // Effects: sells specified amount of the given cryptocurrency at market price 
-    //          and updates the user's balance. Records the transaction
-    public void sellCrypto(Crypto crypto, double amount) {
+    // REQUIRES: amount > 0
+    // MODIFIES: this
+    // EFFECTS: sells specified amount of the given cryptocurrency at its current market price,  
+    // updates the user's holdings, records the transaction,
+    // and returns true if successful, false otherwise.
+    public boolean sellCrypto(Crypto crypto, double amount) {
+        return false;
     }
 
     // Effects: returns summary of user's account, including balance, 
