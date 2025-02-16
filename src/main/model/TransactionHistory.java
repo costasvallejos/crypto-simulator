@@ -1,25 +1,30 @@
 package model;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public class TransactionHistory {
     
-    // Effects: initializes an empty transaction history
+    private List<Transaction> transactions;
+
+    // EFFECTS: initializes an empty transaction history
     public TransactionHistory() {
+        transactions = new ArrayList<>();
     }
 
-    // Modifies: this
-    // Effects: adds a transaction to the transaction history
+    // MODIFIES: this
+    // EFFECTS: adds a transaction to the transaction history
     public void addTransaction(Transaction transaction) {
+        transactions.add(transaction);
     }
 
-    // Effects: returns the total number of transactions
+    // EFFECTS: returns the total number of transactions
     public int getTransactionCount() {
-        return 0;
+        return transactions.size();
     }
 
-    // Effects: returns a list of all transactions in the order they were added
+    // EFFECTS: returns a list of all transactions in the order they were added
     public List<Transaction> getAllTransactions() {
-        return null;
+        return transactions;
     }
 }
