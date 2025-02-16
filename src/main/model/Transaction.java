@@ -1,29 +1,36 @@
 package model;
 
 public class Transaction {
+
+    private Crypto crypto;
+    private double amount;
+    private String type;
     
-    // Requires: amount > 0
-    // Effects: initializes a transaction with the given cryptocurrency, amount, and transaction type (buy/sell)
+    // REQUIRES: amount > 0
+    // EFFECTS: initializes a transaction with the given cryptocurrency, amount, and transaction type (buy/sell)
     public Transaction(Crypto crypto, double amount, String type) {
+        this.crypto = crypto;
+        this.amount = amount;
+        this.type = type.toLowerCase();
     }
 
-    // Effects: returns the cryptocurrency involved in this transaction
+    // EFFECTS: returns the cryptocurrency involved in this transaction
     public Crypto getCrypto() {
-        return null;
+        return crypto;
     }
 
-    // Effects: returns the amount of cryptocurrency involved in this transaction
+    // EFFECTS: returns the amount of cryptocurrency involved in this transaction
     public double getAmount() {
-        return 0;
+        return amount;
     }
 
-    // Effects: returns the type of the transaction (buy/sell)
+    // EFFECTS: returns the type of the transaction (buy/sell)
     public String getType() {
-        return null;
+        return type;
     }
 
-    // Effects: returns the total value of the transaction in dollars
+    // EFFECTS: returns the total value of the transaction in dollars
     public double getTransactionValue() {
-        return 0;
+        return crypto.getPrice() * amount;
     }
 }

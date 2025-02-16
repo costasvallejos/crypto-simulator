@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class TransactionTest {
+    
     private Crypto bitcoin;
     private Transaction buyTransaction;
     private Transaction sellTransaction;
