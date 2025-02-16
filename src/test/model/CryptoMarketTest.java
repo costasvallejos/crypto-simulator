@@ -38,4 +38,10 @@ public class CryptoMarketTest {
         assertEquals(bitcoin, market.getCrypto("BTC"));
         assertEquals(ethereum, market.getCrypto("ETH"));
     }
+
+    @Test
+    public void testGetCryptoCaseInsensitive() {
+        market.addCrypto(bitcoin);
+        assertEquals(bitcoin, market.getCrypto("btc"));
+    }
 }
