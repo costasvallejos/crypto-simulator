@@ -1,37 +1,38 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class CryptoMarket {
+    
+    private List<Crypto> cryptos;
      
-    // Effects: initializes a new cryptocurrency market with empty list of cryptocurrencies
+    // EFFECTS: initializes a new cryptocurrency market with empty list of cryptocurrencies
     public CryptoMarket() {
+        cryptos = new ArrayList<>();
     }
 
-    // Modifies: this
-    // Effects: adds given cryptocurrency to the market
+    // MODIFIES: this
+    // EFFECTS: adds given cryptocurrency to the market
     public void addCrypto(Crypto crypto) {
+        cryptos.add(crypto);
     }
 
-    // Effects: returns cryptocurrency with the given symbol
+    // EFFECTS: returns cryptocurrency with the given symbol
     // if not found, return null
     public Crypto getCrypto(String symbol) {
+        String upperSymbol = symbol.toUpperCase();
+        for (Crypto crypto : cryptos) {
+            if (crypto.getSymbol().toUpperCase().equals(upperSymbol)) {
+                return crypto;
+            }
+        }
         return null;
     }
 
-    // Effects: returns total number of cryptocurrencies in the market
+    // EFFECTS: returns total number of cryptocurrencies in the market
     public int getCryptoCount() {
-        return 0;
-    }
-
-    // Effects: returns list of all cryptocurrencies in the market.
-    public List<Crypto> getAllCryptos() {
-        return null;
-    }
-
-    // Effects: returns statistics for the given cryptocurrency symbol
-    public String getCryptoStatistics(String symbol) {
-        return null;
+        return cryptos.size();
     }
 
 }
