@@ -11,9 +11,7 @@ public class UserAccount {
     // REQUIRES: amount > 0
     // MODIFIES: this
     // EFFECTS: adds given amount to the user's balance,
-    // returns true if successful, false otherwise.
-    public boolean deposit(double amount) {
-        return false;
+    public void deposit(double amount) {
     }
 
     // REQUIRES: amount > 0
@@ -42,14 +40,7 @@ public class UserAccount {
         return false;
     }
 
-    // EFFECTS: returns summary of user's account, including balance, 
-    // crypto holdings, and overall performance over time.
-    public String getAccountSummary() {
-        return null;
-    }
-
-
-    // EFFECTS: returns the user's current balance
+    // EFFECTS: returns the user's current balance in liquid dollars only
     public double getBalance() {
         return 0;
     }
