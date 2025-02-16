@@ -60,7 +60,7 @@ public class UserAccountTest {
         assertTrue(account.buyCrypto(bitcoin, 0.01));
         assertEquals(500.0, account.getBalance()); 
         assertEquals(1, account.getTransactionHistory().size());
-        assertEquals(500.0, account.getTotalAccountValue(), 0.01);
+        assertEquals(1000, account.getTotalAccountValue());
     }
     
     @Test
@@ -75,7 +75,7 @@ public class UserAccountTest {
         assertTrue(account.buyCrypto(bitcoin, 0.02));
         assertEquals(0.0, account.getBalance());
         assertEquals(1, account.getTransactionHistory().size());
-        assertEquals(1000.0, account.getTotalAccountValue(), 0.01);
+        assertEquals(1000.0, account.getTotalAccountValue());
     }
     
     @Test
@@ -94,7 +94,6 @@ public class UserAccountTest {
     
     @Test
     public void testAccountGrowthInDollarsNoChange() {
-        double initialTotalValue = account.getTotalAccountValue();
         account.buyCrypto(bitcoin, 0.01);
         assertEquals(0, account.getTotalGrowthInDollars());
     }
@@ -102,7 +101,6 @@ public class UserAccountTest {
     @Test
     public void testAccountGrowthInDollarsIncrease() {
         account.buyCrypto(bitcoin, 0.01);
-        double initialTotalValue = account.getTotalAccountValue();
         bitcoin.setPrice(60000.0);
         double expectedDollarGrowth = (0.01 * 60000.0) - (0.01 * 50000.0);
         assertEquals(expectedDollarGrowth, account.getTotalGrowthInDollars());
@@ -111,7 +109,6 @@ public class UserAccountTest {
     @Test
     public void testAccountGrowthInDollarsDecrease() {
         account.buyCrypto(bitcoin, 0.01);
-        double initialTotalValue = account.getTotalAccountValue();
         bitcoin.setPrice(40000.0);
         double expectedDollarGrowth = (0.01 * 40000.0) - (0.01 * 50000.0);
         assertEquals(expectedDollarGrowth, account.getTotalGrowthInDollars());
