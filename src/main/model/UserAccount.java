@@ -36,6 +36,7 @@ public class UserAccount {
     public boolean withdraw(double amount) {
         if (amount <= balance) {
             balance -= amount;
+            userInvestment -= amount;
             return true;
         }
         return false;
@@ -118,6 +119,11 @@ public class UserAccount {
             return 0.0; // Avoid division by zero
         }
         return (getTotalGrowthInDollars() / userInvestment) * 100;
+    }
+
+    // EFFECTS: returns all user crypto holdings
+    public Map<Crypto, Double> getHoldings() {
+        return holdings;
     }
 
 }

@@ -22,6 +22,8 @@ public class UserAccountTest {
     public void testConstructor() {
         assertEquals(1000.0, account.getBalance());
         assertEquals(0, account.getTransactionHistory().size());
+        assertEquals(0.0, account.getTotalGrowthInPercentage());
+        assertTrue(account.getHoldings().isEmpty());
     }
     
     @Test
@@ -93,6 +95,22 @@ public class UserAccountTest {
     }
     
     @Test
+    public void testSellCryptoExactAmount() {
+        account.buyCrypto(bitcoin, 0.01);
+        assertTrue(account.sellCrypto(bitcoin, 0.01)); 
+        assertEquals(1000, account.getBalance()); 
+        assertEquals(2, account.getTransactionHistory().size()); 
+    }
+
+    @Test
+    public void testSellCryptoNotOwned() {
+        Crypto litecoin = new Crypto("Litecoin", "LTC", 1000.0);
+        assertFalse(account.sellCrypto(litecoin, 0.5)); 
+        assertEquals(1000.0, account.getBalance()); 
+        assertEquals(0, account.getTransactionHistory().size()); 
+    }
+    
+    @Test
     public void testAccountGrowthInDollarsNoChange() {
         account.buyCrypto(bitcoin, 0.01);
         assertEquals(0, account.getTotalGrowthInDollars());
@@ -136,6 +154,12 @@ public class UserAccountTest {
         bitcoin.setPrice(40000.0);
         double expectedPercentageGrowth = (((0.01 * 40000.0) - (0.01 * 50000.0)) / initialTotalValue) * 100;
         assertEquals(expectedPercentageGrowth, account.getTotalGrowthInPercentage());
+    }
+
+    @Test
+    public void testAccountGrowthInPercentageDivByZero() {
+        account.withdraw(1000);
+        assertEquals(0.0, account.getTotalGrowthInPercentage());
     }
     
 }

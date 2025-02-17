@@ -35,4 +35,9 @@ public class CryptoMarket {
         return cryptos.size();
     }
 
+    // EFFECTS: returns all cryptocurrencies in the market
+    public List<Crypto> getMarket() {
+        return cryptos;
+    }
+
 }

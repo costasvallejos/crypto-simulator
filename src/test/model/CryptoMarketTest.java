@@ -1,5 +1,6 @@
 package model;
 
+import static org.junit.Assert.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -27,7 +28,7 @@ public class CryptoMarketTest {
     public void testAddCrypto() {
         market.addCrypto(bitcoin);
         assertEquals(1, market.getCryptoCount());
-        assertEquals(bitcoin, market.getCrypto("BTC"));
+        assertEquals(bitcoin, market.getMarket().get(0));
     }
 
     @Test
@@ -43,5 +44,18 @@ public class CryptoMarketTest {
     public void testGetCryptoCaseInsensitive() {
         market.addCrypto(bitcoin);
         assertEquals(bitcoin, market.getCrypto("btc"));
+    }
+
+    @Test
+    public void testGetCryptoIsThere() {
+        market.addCrypto(bitcoin);
+        market.addCrypto(ethereum);
+        assertEquals(ethereum, market.getCrypto("eth"));
+    }
+
+    @Test
+    public void testGetCryptoNotThere() {
+        market.addCrypto(bitcoin);
+        assertNull(market.getCrypto("btm"));
     }
 }
