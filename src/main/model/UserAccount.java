@@ -42,9 +42,9 @@ public class UserAccount {
         return false;
     }
 
-    // Requires: amount > 0
-    // Modifies: this
-    // Effects: buys the specified amount of the given cryptocurrency at market price,  
+    // REQUIRES: amount > 0
+    // MODIFIES: this
+    // EFFECTS: buys the specified amount of the given cryptocurrency at market price,  
     // updates the user's holdings, records the transaction, 
     // and returns true if successful, false otherwise.
     public boolean buyCrypto(Crypto crypto, double amount) {
