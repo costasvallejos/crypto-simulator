@@ -22,3 +22,5 @@ Additionally, since cryptocurrency is a rapidly growing asset class and an area 
 - As a user, I want to view a summary of my account balance, crypto holdings, and overall performance over time.  
 - As a user, I want to select a cryptocurrency and view statistics for it.  
 - As a user, I want to view a list of my past transactions.  
+- As a user, when I select the quit option within the simulator, I want to be asked to save the current state of all parts of the simulation to a file and have the option to do so or not.
+- As a user, when I start the application, I want to be asked if I want to load the simulation from the last time it was saved and choose to either do so or start a new simulation from scratch.
