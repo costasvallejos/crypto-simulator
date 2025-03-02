@@ -21,9 +21,9 @@ public class UserAccountTest {
     @Test
     public void testConstructor() {
         assertEquals(1000.0, account.getBalance());
-        assertEquals(0, account.getTransactionHistory().size());
+        assertEquals(0, account.getTransactionHistory().getTransactionCount());
         assertEquals(0.0, account.getTotalGrowthInPercentage());
-        assertTrue(account.getHoldings().isEmpty());
+        assertEquals(0, account.getHoldings().getSize());
     }
     
     @Test
@@ -61,7 +61,7 @@ public class UserAccountTest {
     public void testBuyCryptoSuccessful() {
         assertTrue(account.buyCrypto(bitcoin, 0.01));
         assertEquals(500.0, account.getBalance()); 
-        assertEquals(1, account.getTransactionHistory().size());
+        assertEquals(1, account.getTransactionHistory().getTransactionCount());
         assertEquals(1000, account.getTotalAccountValue());
     }
     
@@ -69,14 +69,14 @@ public class UserAccountTest {
     public void testBuyCryptoInsufficientBalance() {
         assertFalse(account.buyCrypto(bitcoin, 0.1));
         assertEquals(1000.0, account.getBalance()); 
-        assertEquals(0, account.getTransactionHistory().size());
+        assertEquals(0, account.getTransactionHistory().getTransactionCount());
     }
     
     @Test
     public void testBuyCryptoExactBalance() {
         assertTrue(account.buyCrypto(bitcoin, 0.02));
         assertEquals(0.0, account.getBalance());
-        assertEquals(1, account.getTransactionHistory().size());
+        assertEquals(1, account.getTransactionHistory().getTransactionCount());
         assertEquals(1000.0, account.getTotalAccountValue());
     }
     
@@ -85,7 +85,7 @@ public class UserAccountTest {
         account.buyCrypto(bitcoin, 0.01);
         assertTrue(account.sellCrypto(bitcoin, 0.005)); 
         assertEquals(750.0, account.getBalance()); 
-        assertEquals(2, account.getTransactionHistory().size());
+        assertEquals(2, account.getTransactionHistory().getTransactionCount());
     }
 
     @Test
@@ -99,7 +99,7 @@ public class UserAccountTest {
         account.buyCrypto(bitcoin, 0.01);
         assertTrue(account.sellCrypto(bitcoin, 0.01)); 
         assertEquals(1000, account.getBalance()); 
-        assertEquals(2, account.getTransactionHistory().size()); 
+        assertEquals(2, account.getTransactionHistory().getTransactionCount()); 
     }
 
     @Test
@@ -107,7 +107,7 @@ public class UserAccountTest {
         Crypto litecoin = new Crypto("Litecoin", "LTC", 1000.0);
         assertFalse(account.sellCrypto(litecoin, 0.5)); 
         assertEquals(1000.0, account.getBalance()); 
-        assertEquals(0, account.getTransactionHistory().size()); 
+        assertEquals(0, account.getTransactionHistory().getTransactionCount()); 
     }
     
     @Test

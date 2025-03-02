@@ -27,4 +27,11 @@ public class TransactionHistory {
     public List<Transaction> getAllTransactions() {
         return transactions;
     }
+
+    public Transaction getTransaction(int index) {
+        if (index < 0 || index >= transactions.size()) {
+            throw new IndexOutOfBoundsException("Invalid transaction index.");
+        }
+        return transactions.get(index);
+    }
 }

@@ -1,0 +1,33 @@
+package model;
+
+public class Holding {
+    
+    private Crypto crypto;
+    private double quantity;
+
+    public Holding(Crypto crypto, Double quantity) {
+        this.crypto = crypto;
+        this.quantity = quantity;
+    }
+    
+    // Getter for the crypto field
+    public Crypto getCrypto() {
+        return crypto;
+    }
+
+    // Setter for the crypto field
+    public void setCrypto(Crypto crypto) {
+        this.crypto = crypto;
+    }
+
+    // Getter for the quantity field
+    public double getQuantity() {
+        return quantity;
+    }
+
+    // Setter for the quantity field
+    public void setQuantity(double quantity) {
+        this.quantity = quantity;
+    }
+
+}

@@ -1,0 +1,59 @@
+{
+    "balance": 2000,
+    "userInvestment": 50000,
+    "holdings": [
+        {
+            "crypto": {
+                "name": "Bitcoin",
+                "symbol": "BTC",
+                "price": 45000.00
+            },
+            "quantity": 1
+        },
+        {
+            "crypto": {
+                "name": "Ethereum",
+                "symbol": "ETH",
+                "price": 3000.00
+            },
+            "quantity": 22
+        },
+        {
+            "crypto": {
+                "name": "Cardano",
+                "symbol": "ADA",
+                "price": 1.50
+            },
+            "quantity": 25
+        }
+    ],
+    "transactionHistory": [
+        {
+            "crypto": {
+                "name": "Bitcoin",
+                "symbol": "BTC",
+                "price": 45000.00
+            },
+            "amount": 1,
+            "type": "buy"
+        },
+        {
+            "crypto": {
+                "name": "Ethereum",
+                "symbol": "ETH",
+                "price": 3000.00
+            },
+            "amount": 22,
+            "type": "buy"
+        },
+        {
+            "crypto": {
+                "name": "Cardano",
+                "symbol": "ADA",
+                "price": 1.50
+            },
+            "amount": 25,
+            "type": "buy"
+        }
+    ]
+}

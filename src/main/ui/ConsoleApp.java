@@ -105,7 +105,7 @@ public class ConsoleApp {
         
         System.out.printf("Cash Balance: $%.2f%n", account.getBalance());
         
-        if (account.getTransactionHistory().isEmpty()) {
+        if (account.getTransactionHistory().getTransactionCount() == 0) {
             System.out.println("You have no transactions yet.");
         } else {
             System.out.println("\nTransaction History:");
@@ -123,7 +123,7 @@ public class ConsoleApp {
             }
         }
 
-        if (account.getHoldings().isEmpty()) {
+        if (account.getHoldings().getSize() == 0) {
             System.out.println("You don't own any cryptocurrency.");
         } else {
             System.out.println("\nYour Holdings:");

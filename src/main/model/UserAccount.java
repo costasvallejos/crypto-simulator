@@ -9,16 +9,16 @@ public class UserAccount {
 
     private double balance;
     private double userInvestment;
-    private Map<Crypto, Double> holdings;
-    private List<Transaction> transactionHistory;
+    private Holdings holdings;
+    private TransactionHistory transactionHistory;
     
     // EFFECTS: initializes a new user account with given starting balance, empty transaction history, no holdings
     public UserAccount(double startingBalance) {
         
         this.balance = startingBalance;
         this.userInvestment = startingBalance;
-        this.holdings = new HashMap<>();
-        this.transactionHistory = new ArrayList<>();
+        this.holdings = new Holdings();
+        this.transactionHistory = new TransactionHistory();
     }
 
     // REQUIRES: amount > 0
@@ -52,8 +52,9 @@ public class UserAccount {
         double cost = amount * crypto.getPrice();
         if (cost <= balance) {
             balance -= cost;
-            holdings.put(crypto, holdings.getOrDefault(crypto, 0.0) + amount);
-            transactionHistory.add(new Transaction(crypto, amount, "buy"));
+            Holding holding = new Holding(crypto, amount); 
+            holdings.addHolding(holding); 
+            transactionHistory.addTransaction(new Transaction(crypto, amount, "buy"));
             return true;
         }
 
@@ -66,21 +67,20 @@ public class UserAccount {
     // updates the user's holdings, records the transaction,
     // and returns true if successful, false otherwise.
     public boolean sellCrypto(Crypto crypto, double amount) {
-        if (!holdings.containsKey(crypto) || holdings.get(crypto) < amount) {
-            return false;
-        }
-    
-        double saleValue = amount * crypto.getPrice();
-        balance += saleValue;
-    
-        double newAmount = holdings.get(crypto) - amount;
-        if (newAmount > 0) {
-            holdings.put(crypto, newAmount);
-        } else {
-            holdings.remove(crypto); 
+        Holding holding = holdings.findHolding(crypto); // Find the holding for the specified crypto
+        if (holding == null || holding.getQuantity() < amount) {
+            return false; // Holding not found or insufficient amount
         }
 
-        transactionHistory.add(new Transaction(crypto, amount, "sell"));
+        double saleValue = amount * crypto.getPrice();
+        balance += saleValue;
+
+        holding.setQuantity(holding.getQuantity() - amount); // Reduce the holding amount
+        if (holding.getQuantity() == 0) {
+            holdings.removeHolding(holding); // Remove holding if amount reaches zero
+        }
+
+        transactionHistory.addTransaction(new Transaction(crypto, amount, "sell"));
         return true;
     }
 
@@ -90,21 +90,21 @@ public class UserAccount {
     }
 
     // EFFECTS: returns a list of all past transactions made by the user
-    public List<Transaction> getTransactionHistory() {
+    public TransactionHistory getTransactionHistory() {
         return transactionHistory;
     }
 
     // EFFECTS: returns the total value of holdings and money in dollars.
+        // EFFECTS: returns the total value of holdings and money in dollars.
     public double getTotalAccountValue() {
-        
         double totalValue = balance;
 
-        for (Map.Entry<Crypto, Double> entry : holdings.entrySet()) {
-            Crypto crypto = entry.getKey();
-            double amountHeld = entry.getValue();
-            totalValue += amountHeld * crypto.getPrice();
+        // Calculate total value by summing holdings
+        for (Holding holding : holdings.getHoldingsList()) {
+            double amountHeld = holding.getQuantity();
+            totalValue += amountHeld * holding.getCrypto().getPrice();
         }
-    
+
         return totalValue;
     }
 
@@ -122,13 +122,25 @@ public class UserAccount {
     }
 
     // EFFECTS: returns all user crypto holdings
-    public Map<Crypto, Double> getHoldings() {
+    public Holdings getHoldings() {
         return holdings;
     }
 
     // EFFECTS: returns account users' total investment
     public double getUserInvestment() {
         return userInvestment;
+    }
+
+    public void setUserInvestment(double userInvestment) {
+        this.userInvestment = userInvestment;
+    }
+
+    public void setHoldings(Holdings holdings) {
+        this.holdings = holdings;
+    }
+
+    public void setTransactionHistory(TransactionHistory transactionHistory) {
+        this.transactionHistory = transactionHistory;
     }
 
 }

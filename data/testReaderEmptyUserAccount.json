@@ -1,6 +1,6 @@
 {
     "balance": 0,
     "userInvestment": 0,
-    "holdings": {},
-    "transaction history": []
+    "holdings": [],
+    "transactionHistory": []
 }

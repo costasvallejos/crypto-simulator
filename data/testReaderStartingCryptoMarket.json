@@ -1,51 +1,53 @@
-{"CryptoMarket": [
-    {
-        "smybol": "BTC",
+{
+    "cryptos": [
+      {
+        "symbol": "BTC",
         "name": "Bitcoin",
         "price": 50000,
         "dailyValues": []
-    },
-    {
-        "smybol": "ETH",
+      },
+      {
+        "symbol": "ETH",
         "name": "Ethereum",
         "price": 3500,
         "dailyValues": []
-    },
-    {
-        "smybol": "ADA",
+      },
+      {
+        "symbol": "ADA",
         "name": "Cardano",
         "price": 0.75,
         "dailyValues": []
-    },
-    {
-        "smybol": "SOL",
+      },
+      {
+        "symbol": "SOL",
         "name": "Solana",
         "price": 120,
         "dailyValues": []
-    },
-    {
-        "smybol": "XRP",
+      },
+      {
+        "symbol": "XRP",
         "name": "Ripple",
         "price": 0.55,
         "dailyValues": []
-    },
-    {
-        "smybol": "DOGE",
+      },
+      {
+        "symbol": "DOGE",
         "name": "Dogecoin",
         "price": 0.08,
         "dailyValues": []
-    },
-    {
-        "smybol": "DOT",
+      },
+      {
+        "symbol": "DOT",
         "name": "Polkadot",
         "price": 6.5,
         "dailyValues": []
-    },
-    {
-        "smybol": "AVAX",
+      },
+      {
+        "symbol": "AVAX",
         "name": "Avalanche",
         "price": 30,
         "dailyValues": []
-    }
-]}
-
+      }
+    ]
+  }
+  
