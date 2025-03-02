@@ -21,7 +21,7 @@ public class JsonReader {
 
     // EFFECTS: reads a user's account from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public UserAccount readUserAccount(Map<String, Crypto> marketCryptos) throws IOException {
+    public UserAccount readUserAccount() throws IOException {
         return null;
     }
 

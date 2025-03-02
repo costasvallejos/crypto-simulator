@@ -126,4 +126,9 @@ public class UserAccount {
         return holdings;
     }
 
+    // EFFECTS: returns account users' total investment
+    public double getUserInvestment() {
+        return userInvestment;
+    }
+
 }
