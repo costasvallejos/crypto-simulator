@@ -1,0 +1,23 @@
+{
+    "balance": 2.69975E8,
+    "transactionHistory": [{
+        "amount": 0.5,
+        "type": "buy",
+        "crypto": {
+            "symbol": "Bitcoin",
+            "price": 50000,
+            "name": "BTC",
+            "dailyValues": [50000]
+        }
+    }],
+    "holdings": [{
+        "quantity": 0.5,
+        "crypto": {
+            "symbol": "Bitcoin",
+            "price": 50000,
+            "name": "BTC",
+            "dailyValues": [50000]
+        }
+    }],
+    "userInvestment": 2.7E8
+}

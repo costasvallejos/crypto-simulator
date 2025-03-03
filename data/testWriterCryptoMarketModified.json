@@ -1,0 +1,14 @@
+{"cryptos": [
+    {
+        "symbol": "Bitcoin",
+        "price": 50000,
+        "name": "BTC",
+        "dailyValues": [50000]
+    },
+    {
+        "symbol": "Ethereum",
+        "price": 20,
+        "name": "ETH",
+        "dailyValues": [20]
+    }
+]}

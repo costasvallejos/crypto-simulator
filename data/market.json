@@ -1,0 +1,50 @@
+{"cryptos": [
+    {
+        "symbol": "BTC",
+        "price": 50000,
+        "name": "Bitcoin",
+        "dailyValues": [50000]
+    },
+    {
+        "symbol": "ETH",
+        "price": 3500,
+        "name": "Ethereum",
+        "dailyValues": [3500]
+    },
+    {
+        "symbol": "ADA",
+        "price": 0.75,
+        "name": "Cardano",
+        "dailyValues": [0.75]
+    },
+    {
+        "symbol": "SOL",
+        "price": 120,
+        "name": "Solana",
+        "dailyValues": [120]
+    },
+    {
+        "symbol": "XRP",
+        "price": 0.55,
+        "name": "Ripple",
+        "dailyValues": [0.55]
+    },
+    {
+        "symbol": "DOGE",
+        "price": 0.08,
+        "name": "Dogecoin",
+        "dailyValues": [0.08]
+    },
+    {
+        "symbol": "DOT",
+        "price": 6.5,
+        "name": "Polkadot",
+        "dailyValues": [6.5]
+    },
+    {
+        "symbol": "AVAX",
+        "price": 30,
+        "name": "Avalanche",
+        "dailyValues": [30]
+    }
+]}

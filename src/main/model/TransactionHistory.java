@@ -1,6 +1,9 @@
 package model;
 
 import java.util.List;
+
+import org.json.JSONArray;
+
 import java.util.ArrayList;
 
 public class TransactionHistory {
@@ -33,5 +36,14 @@ public class TransactionHistory {
             throw new IndexOutOfBoundsException("Invalid transaction index.");
         }
         return transactions.get(index);
+    }
+
+    // EFFECTS: returns stock list as a JSON array
+    public JSONArray transactionsToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Transaction t : transactions) {
+            jsonArray.put(t.toJson());
+        }
+        return jsonArray;
     }
 }

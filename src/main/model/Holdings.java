@@ -3,6 +3,11 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writeable;
+
 public class Holdings {
     private List<Holding> holdingsList;
 
@@ -51,5 +56,14 @@ public class Holdings {
         } else {
             return null; // Return null if the index is out of bounds
         }
+    }
+
+    // EFFECTS: returns holdings list as a JSON array
+    public JSONArray holdingsToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Holding h : holdingsList) {
+            jsonArray.put(h.toJson());
+        }
+        return jsonArray;
     }
 }

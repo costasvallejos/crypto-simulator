@@ -1,15 +1,25 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.*;
 
 import model.*;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 public class ConsoleApp {
     
     private Scanner input;
     private boolean running;
     private CryptoMarket market;
-    private UserAccount account;    
+    private UserAccount account;
+    private static final String JSON_STORE_ACCOUNT = "./data/account.json";
+    private static final String JSON_STORE_MARKET = "./data/market.json";   
+    private JsonWriter jsonWriterAccount;
+    private JsonWriter jsonWriterMarket;
+    private JsonReader jsonReaderAccount;
+    private JsonReader jsonReaderMarket;
     
     // EFFECTS: Runs the console application
     public ConsoleApp() {
@@ -19,14 +29,24 @@ public class ConsoleApp {
     // MODIFIES: this
     // EFFECTS: Initializes fields and starts the application loop
     private void run() {
-        init();
+        input = new Scanner(System.in);
+        jsonWriterAccount = new JsonWriter(JSON_STORE_ACCOUNT);
+        jsonWriterMarket = new JsonWriter(JSON_STORE_MARKET);
+        jsonReaderAccount = new JsonReader(JSON_STORE_ACCOUNT);
+        jsonReaderMarket = new JsonReader(JSON_STORE_MARKET);
+        promptLoadSession();  // Ask the user if they want to load a previous session
+        running = true;
+        
         while (running) {
             displayMainMenu();
             handleUserInput(input.nextLine().trim().toLowerCase());
         }
+        
+        promptSaveSession();  // Ask user to save before exiting
         System.out.println("Exiting the application");
-    }   
+    }
     
+    @SuppressWarnings("methodlength")
     // MODIFIES: this
     // EFFECTS: Initializes market, account, and scanner
     private void init() {
@@ -50,6 +70,10 @@ public class ConsoleApp {
         market.addCrypto(doge);
         market.addCrypto(dot);
         market.addCrypto(avax);
+        jsonWriterAccount = new JsonWriter(JSON_STORE_ACCOUNT);
+        jsonWriterMarket = new JsonWriter(JSON_STORE_MARKET);
+        jsonReaderAccount = new JsonReader(JSON_STORE_ACCOUNT);
+        jsonReaderMarket = new JsonReader(JSON_STORE_MARKET);
     }
     
   // EFFECTS: Displays the main menu options
@@ -109,13 +133,8 @@ public class ConsoleApp {
             System.out.println("You have no transactions yet.");
         } else {
             System.out.println("\nTransaction History:");
-            for (Transaction transaction : account.getTransactionHistory()) {
-                String action;
-                if (transaction.getType().equals("buy")) {
-                    action = "Bought";
-                } else {
-                    action = "Sold";
-                }
+            for (Transaction transaction : account.getTransactionHistory().getAllTransactions()) {
+                String action = transaction.getType().equals("buy") ? "Bought" : "Sold";
                 String symbol = transaction.getCrypto().getSymbol();
                 double price = transaction.getCrypto().getPrice();
             
@@ -123,13 +142,13 @@ public class ConsoleApp {
             }
         }
 
-        if (account.getHoldings().getSize() == 0) {
+        if (account.getHoldings().getHoldingsList().isEmpty()) {
             System.out.println("You don't own any cryptocurrency.");
         } else {
             System.out.println("\nYour Holdings:");
-            for (Map.Entry<Crypto, Double> entry : account.getHoldings().entrySet()) {
-                Crypto crypto = entry.getKey();
-                double amount = entry.getValue();
+            for (Holding holding : account.getHoldings().getHoldingsList()) {
+                Crypto crypto = holding.getCrypto();
+                double amount = holding.getQuantity();
                 double value = amount * crypto.getPrice();
 
                 System.out.printf("%s (%s): %.4f coins | Value: $%.2f%n",
@@ -143,7 +162,7 @@ public class ConsoleApp {
                 account.getTotalGrowthInDollars(), account.getTotalGrowthInPercentage());
     }
 
-    // MODIFIES: account
+       // MODIFIES: account
     // EFFECTS: Prompts the user to buy cryptocurrency, processes the purchase, and updates the portfolio.
     private void buyCrypto() {
         System.out.println("\n=== Buy Cryptocurrency ===");
@@ -180,28 +199,28 @@ public class ConsoleApp {
         System.out.print("Enter cryptocurrency symbol: ");
         String symbol = input.nextLine().trim().toUpperCase();
         
-        Crypto crypto = null;
-        for (Crypto c : account.getHoldings().keySet()) {
-            if (c.getSymbol().equalsIgnoreCase(symbol)) {
-                crypto = c;
+        Holding targetHolding = null;
+        for (Holding holding : account.getHoldings().getHoldingsList()) {
+            if (holding.getCrypto().getSymbol().equalsIgnoreCase(symbol)) {
+                targetHolding = holding;
                 break;
             }
         }
-
-        if (crypto == null) {
+    
+        if (targetHolding == null) {
             System.out.println("You don't own this cryptocurrency.");
             return;
         }
-
+    
         System.out.print("Enter amount to sell: ");
         double amount = Double.parseDouble(input.nextLine().trim());
-
-        if (account.sellCrypto(crypto, amount)) {
-            System.out.println("Sold " + amount + " " + crypto.getSymbol() + ".");
+    
+        if (account.sellCrypto(targetHolding.getCrypto(), amount)) {  // Call UserAccount's sellCrypto
+            System.out.println("Sold " + amount + " " + targetHolding.getCrypto().getSymbol() + ".");
         } else {
             System.out.println("Transaction failed.");
         }
-    }
+    }    
 
     private void advanceDay() {
         System.out.println("\n=== Advancing Day ===");
@@ -253,6 +272,62 @@ public class ConsoleApp {
             System.out.println("Insufficient funds. You cannot withdraw more than your current balance.");
         }
     }
+
+    // EFFECTS: saves profile and market status to file
+    private void saveStatus() {
+        try {
+            jsonWriterAccount.open();
+            jsonWriterAccount.write(account);
+            jsonWriterAccount.close();
+            System.out.println("Saved profile status to " + JSON_STORE_ACCOUNT);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE_ACCOUNT);
+        }
+        try {
+            jsonWriterMarket.open();
+            jsonWriterMarket.write(market);
+            jsonWriterMarket.close();
+            System.out.println("Saved market status to " + JSON_STORE_MARKET);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE_MARKET);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads profile and market status from file
+    private void loadStatus() {
+        try {
+            account = jsonReaderAccount.readUserAccount();
+            System.out.println("Loaded profile status from " + JSON_STORE_ACCOUNT);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE_ACCOUNT);
+        }
+        try {
+            market = jsonReaderMarket.readCryptoMarket();
+            System.out.println("Loaded market status from " + JSON_STORE_MARKET);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE_MARKET);
+        }
+    }
     
+    // EFFECTS: Asks user whether to save before exiting
+    private void promptSaveSession() {
+        System.out.print("Would you like to save your session before exiting? (yes/no): ");
+        String response = input.nextLine().trim().toLowerCase();
+        if (response.equals("yes")) {
+            saveStatus();
+        }
+    }
+
+    // EFFECTS: Asks user whether to load previous session
+    private void promptLoadSession() {
+        System.out.print("Would you like to load your previous session? (yes/no): ");
+        String response = input.nextLine().trim().toLowerCase();
+        if (response.equals("yes")) {
+            loadStatus();
+        } else {
+            init();
+        }
+    }
 
 }

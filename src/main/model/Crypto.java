@@ -1,9 +1,14 @@
 package model;
 
 import java.util.List;
+
+import org.json.JSONObject;
+
+import persistence.Writeable;
+
 import java.util.ArrayList;
 
-public class Crypto {
+public class Crypto implements Writeable {
 
     private String symbol;
     private String name;
@@ -61,6 +66,17 @@ public class Crypto {
             return ((price - previousPrice) / previousPrice) * 100;
         }
         return 0.0;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("symbol", symbol);
+        json.put("name", name);
+        json.put("price", price);
+        json.put("dailyValues", dailyValues);
+
+        return json;
     }
 
     

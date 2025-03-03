@@ -1,6 +1,11 @@
 package model;
 
-public class Transaction {
+
+import org.json.JSONObject;
+
+import persistence.Writeable;
+
+public class Transaction implements Writeable {
 
     private Crypto crypto;
     private double amount;
@@ -32,5 +37,14 @@ public class Transaction {
     // EFFECTS: returns the total value of the transaction in dollars
     public double getTransactionValue() {
         return crypto.getPrice() * amount;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("crypto", crypto.toJson());
+        json.put("amount", amount);
+        json.put("type", type);
+        return json;
     }
 }

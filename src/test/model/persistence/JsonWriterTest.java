@@ -30,7 +30,7 @@ class JsonWriterTest extends JsonTest {
             writer.write(u);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testWriterProfileInitial.json");
+            JsonReader reader = new JsonReader("./data/testWriterUserAccountOriginal.json");
             u = reader.readUserAccount();
             assertEquals(0, u.getBalance());
             assertEquals(0, u.getUserInvestment());

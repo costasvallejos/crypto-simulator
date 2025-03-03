@@ -3,7 +3,12 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CryptoMarket {
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writeable;
+
+public class CryptoMarket implements Writeable {
     
     private List<Crypto> cryptos;
      
@@ -45,4 +50,20 @@ public class CryptoMarket {
         return cryptos.get(index);
     }
 
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("cryptos", cryptosToJson());
+
+        return json;
+    }
+
+    // EFFECTS: returns stock list as a JSON array
+    public JSONArray cryptosToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Crypto c : cryptos) {
+            jsonArray.put(c.toJson());
+        }
+        return jsonArray;
+    }
 }

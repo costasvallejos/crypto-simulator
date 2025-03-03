@@ -1,6 +1,10 @@
 package model;
 
-public class Holding {
+import org.json.JSONObject;
+
+import persistence.Writeable;
+
+public class Holding implements Writeable {
     
     private Crypto crypto;
     private double quantity;
@@ -30,4 +34,11 @@ public class Holding {
         this.quantity = quantity;
     }
 
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("crypto", crypto.toJson());
+        json.put("quantity", quantity);
+        return json;
+    }
 }

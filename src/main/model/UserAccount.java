@@ -5,7 +5,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class UserAccount {
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writeable;
+
+public class UserAccount implements Writeable {
 
     private double balance;
     private double userInvestment;
@@ -142,5 +147,16 @@ public class UserAccount {
     public void setTransactionHistory(TransactionHistory transactionHistory) {
         this.transactionHistory = transactionHistory;
     }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("balance", balance);
+        json.put("userInvestment", userInvestment);
+        json.put("holdings", holdings.holdingsToJson());
+        json.put("transactionHistory", transactionHistory.transactionsToJson());
+        return json;
+    }
+
 
 }
