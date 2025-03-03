@@ -40,4 +40,9 @@ public class CryptoMarket {
         return cryptos;
     }
 
+        // EFFECTS: returns the cryptocurrency at the given index
+    public Crypto getCryptoByIndex(int index) {
+        return cryptos.get(index);
+    }
+
 }

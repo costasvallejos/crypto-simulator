@@ -1,10 +1,18 @@
-package model;
+package model.persistence;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import model.Crypto;
+import model.CryptoMarket;
+import model.Holding;
+import model.Holdings;
+import model.Transaction;
+import model.UserAccount;
+
 import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
