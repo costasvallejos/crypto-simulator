@@ -4,6 +4,7 @@ import org.json.JSONObject;
 
 import persistence.Writeable;
 
+// Represents a cryptocurrency in user's account
 public class Holding implements Writeable {
     
     private Crypto crypto;
@@ -14,7 +15,7 @@ public class Holding implements Writeable {
         this.quantity = quantity;
     }
     
-    // Getter for the crypto field
+    // Returns crypto field
     public Crypto getCrypto() {
         return crypto;
     }

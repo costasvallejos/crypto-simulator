@@ -6,6 +6,7 @@ import org.json.JSONArray;
 
 import java.util.ArrayList;
 
+// Represents all the transactions in a user's account history
 public class TransactionHistory {
     
     private List<Transaction> transactions;

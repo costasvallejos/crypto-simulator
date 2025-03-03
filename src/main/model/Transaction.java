@@ -5,6 +5,7 @@ import org.json.JSONObject;
 
 import persistence.Writeable;
 
+// Represents a cryptocurrency transaction
 public class Transaction implements Writeable {
 
     private Crypto crypto;

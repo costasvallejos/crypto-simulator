@@ -4,10 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.json.JSONArray;
-import org.json.JSONObject;
 
-import persistence.Writeable;
-
+// Represents all cryptocurrencies held in user's account
 public class Holdings {
     private List<Holding> holdingsList;
 

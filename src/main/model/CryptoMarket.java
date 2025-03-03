@@ -8,6 +8,7 @@ import org.json.JSONObject;
 
 import persistence.Writeable;
 
+// Represents a market of all available cryptocurrencies
 public class CryptoMarket implements Writeable {
     
     private List<Crypto> cryptos;

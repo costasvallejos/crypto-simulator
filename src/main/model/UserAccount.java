@@ -10,6 +10,7 @@ import org.json.JSONObject;
 
 import persistence.Writeable;
 
+// Represents a cryptocurrency trading account for a user
 public class UserAccount implements Writeable {
 
     private double balance;

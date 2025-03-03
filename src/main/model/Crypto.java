@@ -8,6 +8,7 @@ import persistence.Writeable;
 
 import java.util.ArrayList;
 
+// Represents a singular cryptocurrency available for purchase
 public class Crypto implements Writeable {
 
     private String symbol;
