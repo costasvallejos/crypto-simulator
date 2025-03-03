@@ -11,6 +11,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Stream;
 
+//ATTRIBUTION: I took inspiration from the jsonReader class;
+// from JsonSerializationDemo
+
 // Represents a reader that reads data from JSON stored in a file
 public class JsonReader {
     

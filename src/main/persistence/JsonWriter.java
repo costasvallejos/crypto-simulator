@@ -6,6 +6,9 @@ import org.json.JSONObject;
 
 import java.io.*;
 
+//ATTRIBUTION: I took inspiration from the jsonWriter class;
+// from JsonSerializationDemo
+
 // Represents a writer that writes JSON representation of a user's account;
 // and current market status to file
 public class JsonWriter {
