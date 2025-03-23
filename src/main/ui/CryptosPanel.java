@@ -40,6 +40,12 @@ public class CryptosPanel extends JPanel {
         }
     }
 
+    public void updateCryptos(CryptoMarket crm) {
+        for (int i = 0; i < cryptos.getCryptoCount(); i++) {
+            cpList.get(i).setCrypto(crm.getCryptoByIndex(i));
+        }
+    }
+
     public List<CryptoPanel> getCryptoPanelList() {
         return cpList;
     }

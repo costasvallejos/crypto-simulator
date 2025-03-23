@@ -44,6 +44,10 @@ public class CryptoPanel extends JPanel {
         this.cryptoPrice.setText(price.toString());
     }
 
+    public void setCrypto(Crypto c) {
+        this.crypto = c;
+    }
+
     public Crypto getCrypto() {
         return crypto;
     }

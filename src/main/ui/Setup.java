@@ -77,6 +77,7 @@ public class Setup {
             Crypto c = market.getCryptoByIndex(i);
             double priceChange = Math.random() * 0.05 - 0.025;
             double newPrice = c.getPrice() * (1 + priceChange);
+            c.setPrice(newPrice);
             cryptosPanel.getCryptoPanelList().get(i).setCryptoPriceLabel(newPrice);
         }
     }
@@ -121,10 +122,20 @@ public class Setup {
         try {
             account = jsonReaderAccount.readUserAccount();
             System.out.println("Loaded profile status from " + JSON_STORE_ACCOUNT);
+            for (int i = 0; i < market.getCryptoCount(); i++) {
+                Crypto c = market.getCryptoByIndex(i);
+                double price = c.getPrice();
+                cryptosPanel.getCryptoPanelList().get(i).setCryptoPriceLabel(price);
+            }
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE_ACCOUNT);
         }
         try {
+            market = jsonReaderMarket.readCryptoMarket();
+            cryptosPanel.updateCryptos(market);
+            for (int i = 0; i < market.getCryptoCount(); i++) {
+                cryptosPanel.getCryptoPanelList().get(i).setCryptoPriceLabel(market.getCryptoByIndex(i).getPrice());
+            }
             market = jsonReaderMarket.readCryptoMarket();
             System.out.println("Loaded market status from " + JSON_STORE_MARKET);
         } catch (IOException e) {
