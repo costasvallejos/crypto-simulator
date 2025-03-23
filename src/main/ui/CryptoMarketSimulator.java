@@ -6,8 +6,8 @@ import java.awt.*;
 
 public class CryptoMarketSimulator extends JFrame {
     public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    public static final int WIDTH = (int) SCREEN_SIZE.getWidth();
-    public static final int HEIGHT = (int) SCREEN_SIZE.getHeight();
+    public static final int WIDTH = 1000;
+    public static final int HEIGHT = 800;
     private UserAccountPanel userAccountPanel;
     private CryptosPanel cryptosPanel;
     private Setup setup;
@@ -19,6 +19,9 @@ public class CryptoMarketSimulator extends JFrame {
         userAccountPanel = new UserAccountPanel(setup);
         cryptosPanel = new CryptosPanel(setup, setup.getCryptos());
         mainMenuPanel = new MainMenuPanel(setup);
+        setup.setCryptosPanel(cryptosPanel);
+        setup.setUserAccountPanel(userAccountPanel);
+        setup.setMainMenuPanel(mainMenuPanel);
 
         add(cryptosPanel);
         add(userAccountPanel, BorderLayout.EAST);
@@ -27,6 +30,22 @@ public class CryptoMarketSimulator extends JFrame {
         setSize(WIDTH, HEIGHT);
 
         setVisible(true);
+    }
+
+    public UserAccountPanel getUserAccountPanel() {
+        return userAccountPanel;
+    }
+
+    public CryptosPanel getCryptosPanel() {
+        return cryptosPanel;
+    }
+
+    public MainMenuPanel getMainMenuPanel() {
+        return mainMenuPanel;
+    }
+
+    public Setup getSetup() {
+        return setup;
     }
 
     public static void main(String[] args) {

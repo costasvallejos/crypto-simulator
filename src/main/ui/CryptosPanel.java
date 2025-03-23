@@ -6,30 +6,39 @@ import ui.Setup;
  
 import javax.swing.*;
 import java.awt.*;
-import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CryptosPanel extends JPanel {
-    private static JLabel stocksLabel;
+    private static JLabel cryptosLabel;
     private Setup setup;
     private CryptoMarket cryptos;
-    public static final int CRYPTOS_WIDTH = (int) (CryptoMarketSimulator.WIDTH * 0.6);
-    public static final int CRYPTOS_HEIGHT = (int) (CryptoMarketSimulator.HEIGHT * 0.8);
- 
+    public static final int CRYPTOS_WIDTH = (int) (CryptoMarketSimulator.WIDTH * 600);
+    public static final int CRYPTOS_HEIGHT = (int) (CryptoMarketSimulator.HEIGHT * 700);
+    private List<CryptoPanel> cpList; 
+
     public CryptosPanel(Setup setup, CryptoMarket cryptos) {
         setBorder(BorderFactory.createLineBorder(Color.black));
-        stocksLabel = new JLabel("cryptos");
-        add(stocksLabel);
+        cryptosLabel = new JLabel("cryptos");
+        add(cryptosLabel, BorderLayout.NORTH);
         setPreferredSize(new Dimension(CRYPTOS_WIDTH, CRYPTOS_HEIGHT));
         this.setup = setup;
         this.cryptos = cryptos;
-        addAllCryptos();
+        cpList = new ArrayList<>();
+        makeCryptoPanels();
     }
  
-    public void addAllCryptos() {
+    public void makeCryptoPanels() {
         for (int i = 0; i < cryptos.getCryptoCount(); i++) {
-            int x = i * CRYPTOS_WIDTH;
-            int y = i * CRYPTOS_HEIGHT;
-            add(new CryptoPanel(this, cryptos.getCryptoByIndex(i), x, y));
+            int x = (i % 3) * 200;
+            int y = i * 200;
+            CryptoPanel cp = new CryptoPanel(this, cryptos.getCryptoByIndex(i), x, y);
+            add(cp);
+            cpList.add(cp);
         }
+    }
+
+    public List<CryptoPanel> getCryptoPanelList() {
+        return cpList;
     }
 }

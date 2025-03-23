@@ -1,5 +1,8 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 import model.Crypto;
@@ -11,6 +14,9 @@ import persistence.JsonWriter;
 public class Setup {
     private CryptoMarket market;
     private UserAccount account;
+    private UserAccountPanel userAccountPanel;
+    private CryptosPanel cryptosPanel;
+    private MainMenuPanel mainMenuPanel;
     private static final String JSON_STORE_ACCOUNT = "./data/account.json";
     private static final String JSON_STORE_MARKET = "./data/market.json";   
     private JsonWriter jsonWriterAccount;
@@ -44,7 +50,71 @@ public class Setup {
         jsonReaderMarket = new JsonReader(JSON_STORE_MARKET);
     }
 
+    public void setCryptosPanel(CryptosPanel cryptosPanel) {
+        this.cryptosPanel = cryptosPanel;
+    }
+
+    public void setUserAccountPanel(UserAccountPanel userAccountPanel) {
+        this.userAccountPanel = userAccountPanel;
+    }
+
+    public void setMainMenuPanel(MainMenuPanel mainMenuPanel) {
+        this.mainMenuPanel = mainMenuPanel;
+    }
+
+    public UserAccount getUserAccount() {
+        return account;
+    }
+
     public CryptoMarket getCryptos() {
         return market;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: generates new prices for each stock and updates net worth accordingly
+    public void handleNextDay() {
+        for (int i = 0; i < market.getCryptoCount(); i++) {
+            Crypto c = market.getCryptoByIndex(i);
+            double priceChange = Math.random() * 0.05 - 0.025;
+            double newPrice = c.getPrice() * (1 + priceChange);
+            cryptosPanel.getCryptoPanelList().get(i).setCryptoPriceLabel(newPrice);
+        }
+    }
+
+    // EFFECTS: saves profile and market status to file
+    private void saveStatus() {
+        try {
+            jsonWriterAccount.open();
+            jsonWriterAccount.write(account);
+            jsonWriterAccount.close();
+            System.out.println("Saved profile status to " + JSON_STORE_ACCOUNT);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE_ACCOUNT);
+        }
+        try {
+            jsonWriterMarket.open();
+            jsonWriterMarket.write(market);
+            jsonWriterMarket.close();
+            System.out.println("Saved market status to " + JSON_STORE_MARKET);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE_MARKET);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads profile and market status from file
+    private void loadStatus() {
+        try {
+            account = jsonReaderAccount.readUserAccount();
+            System.out.println("Loaded profile status from " + JSON_STORE_ACCOUNT);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE_ACCOUNT);
+        }
+        try {
+            market = jsonReaderMarket.readCryptoMarket();
+            System.out.println("Loaded market status from " + JSON_STORE_MARKET);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE_MARKET);
+        }
     }
 }
