@@ -16,7 +16,7 @@ public class CryptoMarketSimulator extends JFrame {
     public CryptoMarketSimulator() {
         super("crypto market simulator");
         setup = new Setup();
-        userAccountPanel = new UserAccountPanel(setup);
+        userAccountPanel = new UserAccountPanel(setup, setup.getUserAccount());
         cryptosPanel = new CryptosPanel(setup, setup.getCryptos());
         mainMenuPanel = new MainMenuPanel(setup);
         setup.setCryptosPanel(cryptosPanel);

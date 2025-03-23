@@ -81,8 +81,22 @@ public class Setup {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: allow user to purchase X amounts of the stock
+    public void handleBuyCrypto(Crypto c) {
+        int amount = cryptosPanel.chooseAmount();
+        account.buyCrypto(c, amount);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: allow user to purchase X amounts of the stock
+    public void handleSellCrypto(Crypto c) {
+        int amount = cryptosPanel.chooseAmount();
+        account.sellCrypto(c, amount);
+    }
+
     // EFFECTS: saves profile and market status to file
-    private void saveStatus() {
+    public void handleSave() {
         try {
             jsonWriterAccount.open();
             jsonWriterAccount.write(account);
@@ -103,7 +117,7 @@ public class Setup {
 
     // MODIFIES: this
     // EFFECTS: loads profile and market status from file
-    private void loadStatus() {
+    public void handleReload() {
         try {
             account = jsonReaderAccount.readUserAccount();
             System.out.println("Loaded profile status from " + JSON_STORE_ACCOUNT);

@@ -3,6 +3,7 @@ package ui;
 import model.Crypto;
 import model.CryptoMarket;
 import ui.Setup;
+import ui.tools.AmountDialog;
  
 import javax.swing.*;
 import java.awt.*;
@@ -15,7 +16,8 @@ public class CryptosPanel extends JPanel {
     private CryptoMarket cryptos;
     public static final int CRYPTOS_WIDTH = (int) (CryptoMarketSimulator.WIDTH * 600);
     public static final int CRYPTOS_HEIGHT = (int) (CryptoMarketSimulator.HEIGHT * 700);
-    private List<CryptoPanel> cpList; 
+    private List<CryptoPanel> cpList;
+    private AmountDialog amountChooser;
 
     public CryptosPanel(Setup setup, CryptoMarket cryptos) {
         setBorder(BorderFactory.createLineBorder(Color.black));
@@ -32,7 +34,7 @@ public class CryptosPanel extends JPanel {
         for (int i = 0; i < cryptos.getCryptoCount(); i++) {
             int x = (i % 3) * 200;
             int y = i * 200;
-            CryptoPanel cp = new CryptoPanel(this, cryptos.getCryptoByIndex(i), x, y);
+            CryptoPanel cp = new CryptoPanel(this, cryptos.getCryptoByIndex(i), x, y, setup);
             add(cp);
             cpList.add(cp);
         }
@@ -40,5 +42,10 @@ public class CryptosPanel extends JPanel {
 
     public List<CryptoPanel> getCryptoPanelList() {
         return cpList;
+    }
+
+    public int chooseAmount() {
+        amountChooser = new AmountDialog(setup);
+        return amountChooser.getAmount();
     }
 }
