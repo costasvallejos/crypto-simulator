@@ -17,11 +17,12 @@ public class CryptoMarketSimulator extends JFrame {
         super("crypto market simulator");
         setup = new Setup();
         userAccountPanel = new UserAccountPanel(setup, setup.getUserAccount());
-        cryptosPanel = new CryptosPanel(setup, setup.getCryptos());
+        cryptosPanel = new CryptosPanel(setup, setup.getCryptos(), this);
         mainMenuPanel = new MainMenuPanel(setup);
         setup.setCryptosPanel(cryptosPanel);
         setup.setUserAccountPanel(userAccountPanel);
         setup.setMainMenuPanel(mainMenuPanel);
+        setup.setCryptoMarketSimulator(this);
 
         add(cryptosPanel);
         add(userAccountPanel, BorderLayout.EAST);
@@ -30,6 +31,10 @@ public class CryptoMarketSimulator extends JFrame {
         setSize(WIDTH, HEIGHT);
 
         setVisible(true);
+    }
+
+    public void showError(String s) {
+        JOptionPane.showMessageDialog(this, s,"error", JOptionPane.ERROR_MESSAGE);
     }
 
     public UserAccountPanel getUserAccountPanel() {

@@ -2,7 +2,6 @@ package ui;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.util.Scanner;
 
 import model.Crypto;
@@ -23,6 +22,7 @@ public class Setup {
     private JsonWriter jsonWriterMarket;
     private JsonReader jsonReaderAccount;
     private JsonReader jsonReaderMarket;
+    private CryptoMarketSimulator cms;
 
     public Setup() {
 
@@ -48,6 +48,10 @@ public class Setup {
         jsonWriterMarket = new JsonWriter(JSON_STORE_MARKET);
         jsonReaderAccount = new JsonReader(JSON_STORE_ACCOUNT);
         jsonReaderMarket = new JsonReader(JSON_STORE_MARKET);
+    }
+
+    public void setCryptoMarketSimulator(CryptoMarketSimulator cms) {
+        this.cms = cms;
     }
 
     public void setCryptosPanel(CryptosPanel cryptosPanel) {
@@ -86,7 +90,7 @@ public class Setup {
     // EFFECTS: allow user to purchase X amounts of the stock
     public void handleBuyCrypto(Crypto c) {
         int amount = cryptosPanel.chooseAmount();
-        account.buyCrypto(c, amount);
+        Boolean success = account.buyCrypto(c, amount);
     }
 
     // MODIFIES: this

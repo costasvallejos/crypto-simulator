@@ -16,17 +16,20 @@ public class SellButton implements ActionListener {
     private Setup setup;
     private static JButton sell;
     private Crypto crypto;
+    private CryptoPanel cp;
 
     public SellButton(Setup setup, CryptoPanel cp) {
         sell = new JButton("sell");
         sell.addActionListener(this);
         cp.add(sell);
         this.setup = setup;
-        this.crypto = cp.getCrypto();
+        crypto = cp.getCrypto();
+        this.cp = cp;
     }
 
     public void actionPerformed(ActionEvent e) {
-        setup.handleSellCrypto(this.crypto);
-        System.out.println("tried to sell " + this.crypto.getName());
+        crypto = cp.getCrypto();
+        setup.handleSellCrypto(crypto);
+        System.out.println("tried to sell " + crypto.getSymbol());
     }
 }

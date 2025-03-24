@@ -18,8 +18,9 @@ public class CryptosPanel extends JPanel {
     public static final int CRYPTOS_HEIGHT = (int) (CryptoMarketSimulator.HEIGHT * 700);
     private List<CryptoPanel> cpList;
     private AmountDialog amountChooser;
+    private CryptoMarketSimulator cms;
 
-    public CryptosPanel(Setup setup, CryptoMarket cryptos) {
+    public CryptosPanel(Setup setup, CryptoMarket cryptos, CryptoMarketSimulator cms) {
         setBorder(BorderFactory.createLineBorder(Color.black));
         cryptosLabel = new JLabel("cryptos");
         add(cryptosLabel, BorderLayout.NORTH);
@@ -28,6 +29,7 @@ public class CryptosPanel extends JPanel {
         this.cryptos = cryptos;
         cpList = new ArrayList<>();
         makeCryptoPanels();
+        this.cms = cms;
     }
  
     public void makeCryptoPanels() {
@@ -51,7 +53,6 @@ public class CryptosPanel extends JPanel {
     }
 
     public int chooseAmount() {
-        amountChooser = new AmountDialog(setup);
-        return amountChooser.getAmount();
+        return Integer.valueOf(JOptionPane.showInputDialog(cms,"enter amount: "));
     }
 }

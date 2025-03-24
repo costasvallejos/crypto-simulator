@@ -2,11 +2,11 @@ package ui;
 
 import javax.swing.*;
 
-import ui.Setup;
 import model.UserAccount;
+import model.TransactionHistory;
+
 
 import java.awt.*;
-import java.math.BigDecimal;
 
 public class UserAccountPanel extends JPanel {
 
@@ -17,6 +17,7 @@ public class UserAccountPanel extends JPanel {
     private Setup setup;
     public static final int USER_ACCOUNT_WIDTH = 400;
     public static final int USER_ACCOUNT_HEIGHT = 700;
+    private TransactionsPanel transactionsPanel;
 
     public UserAccountPanel(Setup setup, UserAccount u) {
         setBorder(BorderFactory.createLineBorder(Color.black));
@@ -33,6 +34,8 @@ public class UserAccountPanel extends JPanel {
         add(funds);
         setPreferredSize(new Dimension(USER_ACCOUNT_WIDTH, USER_ACCOUNT_HEIGHT));
         this.setup = setup;
+        transactionsPanel = new TransactionsPanel(setup, u);
+        add(transactionsPanel);
     }
 
     public void setNetWorthLabel(String netWorth) {
@@ -45,5 +48,13 @@ public class UserAccountPanel extends JPanel {
  
     public void setFundsLabel(String funds) {
         this.netWorth.setText(funds);
+    }
+
+    public void setTransactionHistoryList(TransactionHistory transactionHistory) {
+        transactionsPanel.setTransactionHistoryList(transactionHistory);
+    }
+
+    public void addTransaction(String transaction) {
+        transactionsPanel.addTransaction(transaction);
     }
 }
