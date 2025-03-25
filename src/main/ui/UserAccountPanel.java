@@ -14,42 +14,81 @@ public class UserAccountPanel extends JPanel {
     private JLabel profit;
     private JLabel funds;
     private Setup setup;
-    public static final int USER_ACCOUNT_WIDTH = 400;
+    public static final int USER_ACCOUNT_WIDTH = 300;
     public static final int USER_ACCOUNT_HEIGHT = 700;
     private TransactionsPanel transactionsPanel;
     private JButton addFundsButton;
     private UserAccount userAccount;
     private JButton withdrawFundsButton;
 
+    @SuppressWarnings("methodlength")
     public UserAccountPanel(Setup setup, UserAccount u) {
-        setBorder(BorderFactory.createLineBorder(Color.black));
-        userAccountLabel = new JLabel("user account");
+        
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(200, 200, 200), 1, true),
+                BorderFactory.createEmptyBorder(20, 20, 20, 20)
+        ));
+        setBackground(Color.WHITE);
+        
+        this.userAccount = u;
+        this.setup = setup;
+        
+        // Title
+        userAccountLabel = new JLabel("Account Overview");
+        userAccountLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        userAccountLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        
+        // Account Info Panel
+        JPanel accountInfoPanel = new JPanel();
+        accountInfoPanel.setLayout(new BoxLayout(accountInfoPanel, BoxLayout.Y_AXIS));
+        accountInfoPanel.setBackground(Color.WHITE);
         netWorth = new JLabel();
+        netWorth.setFont(new Font("Arial", Font.PLAIN, 16));
         setNetWorthLabel(Double.toString(u.getTotalAccountValue()));
         profit = new JLabel();
+        profit.setFont(new Font("Arial", Font.PLAIN, 16));
         setProfitLabel(Double.toString(u.getTotalGrowthInDollars()));
         funds = new JLabel();
+        funds.setFont(new Font("Arial", Font.PLAIN, 16));
         setFundsLabel(Double.toString(u.getBalance()));
-        this.userAccount = u;
         
         // Create and setup Add Funds button
         addFundsButton = new JButton("Add Funds");
+        addFundsButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        addFundsButton.setMaximumSize(new Dimension(200, 35));
+        addFundsButton.setBackground(new Color(46, 204, 113));
+        addFundsButton.setForeground(Color.BLACK);
+        addFundsButton.setFocusPainted(false);
+        addFundsButton.setOpaque(true);
         addFundsButton.addActionListener(e -> showAddFundsDialog());
 
         // Create and setup Withdraw Funds button
         withdrawFundsButton = new JButton("Withdraw Funds");
+        withdrawFundsButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        withdrawFundsButton.setMaximumSize(new Dimension(200, 35));
+        withdrawFundsButton.setBackground(new Color(231, 76, 60));
+        withdrawFundsButton.setForeground(Color.BLACK);
+        withdrawFundsButton.setFocusPainted(false);
+        withdrawFundsButton.setOpaque(true);
         withdrawFundsButton.addActionListener(e -> showWithdrawFundsDialog());
         
+        add(Box.createVerticalStrut(10));
         add(userAccountLabel);
+        add(Box.createVerticalStrut(20));
         add(netWorth);
+        add(Box.createVerticalStrut(10));
         add(profit);
+        add(Box.createVerticalStrut(10));
         add(funds);
+        add(Box.createVerticalStrut(20));
         add(addFundsButton);
+        add(Box.createVerticalStrut(10));
         add(withdrawFundsButton);
-        setPreferredSize(new Dimension(USER_ACCOUNT_WIDTH, USER_ACCOUNT_HEIGHT));
-        this.setup = setup;
+        add(Box.createVerticalStrut(20));
         transactionsPanel = new TransactionsPanel(setup, u);
         add(transactionsPanel);
+        setPreferredSize(new Dimension(USER_ACCOUNT_WIDTH, USER_ACCOUNT_HEIGHT));
     }
 
     @SuppressWarnings("methodlength")
@@ -128,7 +167,17 @@ public class UserAccountPanel extends JPanel {
     }
 
     public void setProfitLabel(String profit) {
-        this.profit.setText("Profit: $" + profit);
+        double profitValue = Double.parseDouble(profit);
+        if (profitValue > 0) {
+            this.profit.setText("Profit: +$" + profit);
+            this.profit.setForeground(new Color(46, 204, 113));
+        } else if (profitValue < 0) {
+            this.profit.setText("Loss: -$" + profit.substring(1));
+            this.profit.setForeground(new Color(231, 76, 60));
+        } else {
+            this.profit.setText("Profit: $0.00");
+            this.profit.setForeground(Color.GRAY);
+        }
     }
  
     public void setFundsLabel(String funds) {

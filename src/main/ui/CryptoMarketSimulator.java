@@ -6,15 +6,16 @@ import java.awt.*;
 
 public class CryptoMarketSimulator extends JFrame {
     public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    public static final int WIDTH = 1000;
+    public static final int WIDTH = 1200;
     public static final int HEIGHT = 800;
     private UserAccountPanel userAccountPanel;
     private CryptosPanel cryptosPanel;
     private Setup setup;
     private MainMenuPanel mainMenuPanel;
 
+    @SuppressWarnings("methodlength")
     public CryptoMarketSimulator() {
-        super("crypto market simulator");
+        super("Crypto Market Simulator");
         setup = new Setup();
         userAccountPanel = new UserAccountPanel(setup, setup.getUserAccount());
         cryptosPanel = new CryptosPanel(setup, setup.getCryptos(), this);
@@ -24,17 +25,31 @@ public class CryptoMarketSimulator extends JFrame {
         setup.setMainMenuPanel(mainMenuPanel);
         setup.setCryptoMarketSimulator(this);
 
-        add(cryptosPanel);
-        add(userAccountPanel, BorderLayout.EAST);
-        add(mainMenuPanel, BorderLayout.SOUTH);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout(10, 10));
+        getContentPane().setBackground(new Color(240, 240, 240));
+        
+        // Add components with padding
+        JPanel mainContent = new JPanel(new BorderLayout(10, 10));
+        mainContent.setBackground(new Color(240, 240, 240));
+        mainContent.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        
+        mainContent.add(cryptosPanel, BorderLayout.CENTER);
+        mainContent.add(userAccountPanel, BorderLayout.EAST);
+        mainContent.add(mainMenuPanel, BorderLayout.SOUTH);
+        
+        add(mainContent);
 
+        setLocationRelativeTo(null);
         setSize(WIDTH, HEIGHT);
+        setMinimumSize(new Dimension(1000, 600));
+        setResizable(true);
 
         setVisible(true);
     }
 
     public void showError(String s) {
-        JOptionPane.showMessageDialog(this, s,"error", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, s, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
     public UserAccountPanel getUserAccountPanel() {
@@ -54,6 +69,12 @@ public class CryptoMarketSimulator extends JFrame {
     }
 
     public static void main(String[] args) {
-        new CryptoMarketSimulator();
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        
+        SwingUtilities.invokeLater(() -> new CryptoMarketSimulator());
     }
 }
