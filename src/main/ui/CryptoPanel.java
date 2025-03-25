@@ -6,6 +6,8 @@ import ui.Setup;
 import javax.swing.*;
 import java.awt.*;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import ui.tools.BuyButton;
 import ui.tools.SellButton;
 
@@ -14,13 +16,15 @@ public class CryptoPanel extends JPanel {
     private static JLabel cryptoLabel;
     private CryptosPanel cryptoPanel;
     public static final int CRYPTO_WIDTH = 200;
-    public static final int CRYPTO_HEIGHT = 250;
+    public static final int CRYPTO_HEIGHT = 350;
     private Crypto crypto;
     private Setup setup;
     private JLabel cryptoPrice;
     private JLabel priceChangeLabel;
     private static BuyButton buy;
     private static SellButton sell;
+    private List<Double> priceHistory;
+    private JPanel chartPanel;
 
     @SuppressWarnings("methodlength")
     public CryptoPanel(CryptosPanel cp, Crypto c, int x, int y, Setup setup) {
@@ -30,6 +34,64 @@ public class CryptoPanel extends JPanel {
                 BorderFactory.createEmptyBorder(15, 15, 15, 15)
         ));
         setBackground(Color.WHITE);
+        
+        // Initialize price history
+        priceHistory = new ArrayList<>();
+        priceHistory.add(c.getPrice());
+        
+        // Create chart panel
+        chartPanel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                Graphics2D g2d = (Graphics2D) g;
+                g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                
+                int width = getWidth();
+                int height = getHeight();
+                int padding = 10;
+                
+                // Draw background
+                g2d.setColor(Color.WHITE);
+                g2d.fillRect(0, 0, width, height);
+                
+                if (priceHistory.size() < 2) {
+                    return;
+                }
+                
+                // Calculate min and max prices
+                double minPrice = priceHistory.stream().mapToDouble(Double::doubleValue).min().orElse(0);
+                double maxPrice = priceHistory.stream().mapToDouble(Double::doubleValue).max().orElse(0);
+                double priceRange = maxPrice - minPrice;
+                
+                // Draw grid lines
+                g2d.setColor(new Color(240, 240, 240));
+                for (int i = 0; i <= 4; i++) {
+                    int y = padding + (height - 2 * padding) * i / 4;
+                    g2d.drawLine(padding, y, width - padding, y);
+                }
+                
+                // Draw price line
+                g2d.setColor(new Color(46, 204, 113));
+                g2d.setStroke(new BasicStroke(2));
+                
+                for (int i = 0; i < priceHistory.size() - 1; i++) {
+                    int x1 = padding + (width - 2 * padding) * i / (priceHistory.size() - 1);
+                    int x2 = padding + (width - 2 * padding) * (i + 1) / (priceHistory.size() - 1);
+                    
+                    int y1 = padding 
+                            + (int)((height - 2 * padding) * (1 - (priceHistory.get(i) - minPrice) / priceRange));
+                    int y2 = padding 
+                            + (int)((height - 2 * padding) * (1 - (priceHistory.get(i + 1) - minPrice) / priceRange));
+                    
+                    g2d.drawLine(x1, y1, x2, y2);
+                }
+            }
+        };
+        chartPanel.setPreferredSize(new Dimension(180, 100));
+        chartPanel.setBackground(Color.WHITE);
+        chartPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         cryptoLabel = new JLabel(c.getSymbol());
         cryptoLabel.setFont(new Font("Arial", Font.BOLD, 18));
         cryptoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -38,13 +100,11 @@ public class CryptoPanel extends JPanel {
         cryptoPrice.setText("$" + String.format("%.2f", c.getPrice()));
         cryptoPrice.setAlignmentX(Component.CENTER_ALIGNMENT);
         
-        // Price change
         priceChangeLabel = new JLabel();
         priceChangeLabel.setFont(new Font("Arial", Font.PLAIN, 14));
         updatePriceChangeLabel(c.calculateDailyPriceChange());
         priceChangeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         
-        // Buttons   
         buy = new BuyButton(setup, this);
         buy.setAlignmentX(Component.CENTER_ALIGNMENT);
         buy.setMaximumSize(new Dimension(150, 30));
@@ -64,18 +124,30 @@ public class CryptoPanel extends JPanel {
         this.setup = setup;
         this.crypto = c;
         this.cryptoPanel = cp;
+        
         add(Box.createVerticalStrut(10));
         add(cryptoLabel);
         add(Box.createVerticalStrut(5));
         add(cryptoPrice);
         add(Box.createVerticalStrut(5));
         add(priceChangeLabel);
+        add(Box.createVerticalStrut(5));
+        add(chartPanel);
         add(Box.createVerticalStrut(15));
         add(buy);
         add(Box.createVerticalStrut(5));
         add(sell);
+        
         setPreferredSize(new Dimension(CRYPTO_WIDTH, CRYPTO_HEIGHT));
         setLocation(x, y);
+    }
+
+    private void addPricePoint(double price) {
+        priceHistory.add(price);
+        if (priceHistory.size() > 50) { // Keep last 50 points
+            priceHistory.remove(0);
+        }
+        chartPanel.repaint();
     }
 
     private void updatePriceChangeLabel(double change) {
@@ -94,6 +166,7 @@ public class CryptoPanel extends JPanel {
     public void setCryptoPriceLabel(Double price) {
         this.cryptoPrice.setText("$" + String.format("%.2f", price));
         updatePriceChangeLabel(crypto.calculateDailyPriceChange());
+        addPricePoint(price);
     }
 
     public void setCrypto(Crypto c) {
@@ -101,6 +174,9 @@ public class CryptoPanel extends JPanel {
         this.cryptoLabel.setText(c.getSymbol());
         this.cryptoPrice.setText("$" + String.format("%.2f", c.getPrice()));
         updatePriceChangeLabel(c.calculateDailyPriceChange());
+        priceHistory.clear();
+        priceHistory.add(c.getPrice());
+        chartPanel.repaint();
     }
 
     public Crypto getCrypto() {
