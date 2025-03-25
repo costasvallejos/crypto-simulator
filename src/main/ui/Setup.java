@@ -9,6 +9,7 @@ import model.CryptoMarket;
 import model.UserAccount;
 import persistence.JsonReader;
 import persistence.JsonWriter;
+import javax.swing.JOptionPane;
 
 public class Setup {
     private CryptoMarket market;
@@ -84,6 +85,9 @@ public class Setup {
             c.setPrice(newPrice);
             cryptosPanel.getCryptoPanelList().get(i).setCryptoPriceLabel(newPrice);
         }
+        // Update UI with new values after all prices have changed
+        userAccountPanel.setNetWorthLabel(Double.toString(account.getTotalAccountValue()));
+        userAccountPanel.setProfitLabel(Double.toString(account.getTotalGrowthInDollars()));
     }
 
     // MODIFIES: this
@@ -91,6 +95,19 @@ public class Setup {
     public void handleBuyCrypto(Crypto c) {
         int amount = cryptosPanel.chooseAmount();
         Boolean success = account.buyCrypto(c, amount);
+        if (success) {
+            userAccountPanel.setFundsLabel(Double.toString(account.getBalance()));
+            userAccountPanel.setNetWorthLabel(Double.toString(account.getTotalAccountValue()));
+            userAccountPanel.setProfitLabel(Double.toString(account.getTotalGrowthInDollars()));
+            userAccountPanel.addTransaction("Bought " + amount + " " + c.getSymbol() + " at $" 
+                    + String.format("%.2f", c.getPrice()));
+        } else {
+            JOptionPane.showMessageDialog(cms, 
+                    "Insufficient funds. Available balance: $" 
+                    + String.format("%.2f", account.getBalance()),
+                    "Transaction Failed",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     // MODIFIES: this
@@ -98,6 +115,19 @@ public class Setup {
     public void handleSellCrypto(Crypto c) {
         int amount = cryptosPanel.chooseAmount();
         account.sellCrypto(c, amount);
+        Boolean success = account.sellCrypto(c, amount);
+        if (success) {
+            userAccountPanel.setFundsLabel(Double.toString(account.getBalance()));
+            userAccountPanel.setNetWorthLabel(Double.toString(account.getTotalAccountValue()));
+            userAccountPanel.setProfitLabel(Double.toString(account.getTotalGrowthInDollars()));
+            userAccountPanel.addTransaction("Sold " + amount + " " + c.getSymbol() 
+                    + " at $" + String.format("%.2f", c.getPrice()));
+        } else {
+            JOptionPane.showMessageDialog(cms, 
+                    "Insufficient holdings or invalid amount",
+                    "Transaction Failed",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     // EFFECTS: saves profile and market status to file
