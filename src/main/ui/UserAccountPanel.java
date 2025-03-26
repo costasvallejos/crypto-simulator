@@ -41,17 +41,32 @@ public class UserAccountPanel extends JPanel {
         
         // Account Info Panel
         JPanel accountInfoPanel = new JPanel();
-        accountInfoPanel.setLayout(new BoxLayout(accountInfoPanel, BoxLayout.Y_AXIS));
+        accountInfoPanel.setLayout(new GridLayout(3, 1, 0, 10));
         accountInfoPanel.setBackground(Color.WHITE);
+        JPanel netWorthPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        netWorthPanel.setBackground(Color.WHITE);
         netWorth = new JLabel();
         netWorth.setFont(new Font("Arial", Font.PLAIN, 16));
         setNetWorthLabel(Double.toString(u.getTotalAccountValue()));
+        netWorthPanel.add(netWorth);
+        
+        JPanel profitPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        profitPanel.setBackground(Color.WHITE);
         profit = new JLabel();
         profit.setFont(new Font("Arial", Font.PLAIN, 16));
         setProfitLabel(Double.toString(u.getTotalGrowthInDollars()));
+        profitPanel.add(profit);
+        
+        JPanel fundsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        fundsPanel.setBackground(Color.WHITE);
         funds = new JLabel();
         funds.setFont(new Font("Arial", Font.PLAIN, 16));
         setFundsLabel(Double.toString(u.getBalance()));
+        fundsPanel.add(funds);
+        
+        accountInfoPanel.add(netWorthPanel);
+        accountInfoPanel.add(profitPanel);
+        accountInfoPanel.add(fundsPanel);
         
         // Create and setup Add Funds button
         addFundsButton = new JButton("Add Funds");
@@ -76,11 +91,7 @@ public class UserAccountPanel extends JPanel {
         add(Box.createVerticalStrut(10));
         add(userAccountLabel);
         add(Box.createVerticalStrut(20));
-        add(netWorth);
-        add(Box.createVerticalStrut(10));
-        add(profit);
-        add(Box.createVerticalStrut(10));
-        add(funds);
+        add(accountInfoPanel);
         add(Box.createVerticalStrut(20));
         add(addFundsButton);
         add(Box.createVerticalStrut(10));
@@ -107,7 +118,7 @@ public class UserAccountPanel extends JPanel {
                     setFundsLabel(Double.toString(userAccount.getBalance()));
                     setNetWorthLabel(Double.toString(userAccount.getTotalAccountValue()));
                     setProfitLabel(Double.toString(userAccount.getTotalGrowthInDollars()));
-                    addTransaction("Added $" + String.format("%.2f", amount) + " to account");
+                    addTransaction("Added $" + String.format("%.3f", amount) + " to account");
                 } else {
                     JOptionPane.showMessageDialog(this,
                             "Please enter a positive amount",
@@ -139,11 +150,11 @@ public class UserAccountPanel extends JPanel {
                         setFundsLabel(Double.toString(userAccount.getBalance()));
                         setNetWorthLabel(Double.toString(userAccount.getTotalAccountValue()));
                         setProfitLabel(Double.toString(userAccount.getTotalGrowthInDollars()));
-                        addTransaction("Withdrew $" + String.format("%.2f", amount) + " from account");
+                        addTransaction("Withdrew $" + String.format("%.3f", amount) + " from account");
                     } else {
                         JOptionPane.showMessageDialog(this,
                                 "Insufficient funds. Available balance: $" 
-                                + String.format("%.2f", userAccount.getBalance()),
+                                + String.format("%.3f", userAccount.getBalance()),
                                 "Insufficient Funds",
                                 JOptionPane.ERROR_MESSAGE);
                     }
@@ -163,25 +174,25 @@ public class UserAccountPanel extends JPanel {
     }
 
     public void setNetWorthLabel(String netWorth) {
-        this.netWorth.setText("Net Worth: $" + netWorth);
+        this.netWorth.setText("Net Worth: $" + String.format("%.3f", Double.parseDouble(netWorth)));
     }
 
     public void setProfitLabel(String profit) {
         double profitValue = Double.parseDouble(profit);
         if (profitValue > 0) {
-            this.profit.setText("Profit: +$" + profit);
+            this.profit.setText("Profit: +$" + String.format("%.3f", profitValue));
             this.profit.setForeground(new Color(46, 204, 113));
         } else if (profitValue < 0) {
-            this.profit.setText("Loss: -$" + profit.substring(1));
+            this.profit.setText("Loss: -$" + String.format("%.3f", -profitValue));
             this.profit.setForeground(new Color(231, 76, 60));
         } else {
-            this.profit.setText("Profit: $0.00");
+            this.profit.setText("Profit: $0.000");
             this.profit.setForeground(Color.GRAY);
         }
     }
  
     public void setFundsLabel(String funds) {
-        this.funds.setText("Available Funds: $" + funds);
+        this.funds.setText("Available Funds: $" + String.format("%.3f", Double.parseDouble(funds)));
     }
 
     public void setTransactionHistoryList(TransactionHistory transactionHistory) {

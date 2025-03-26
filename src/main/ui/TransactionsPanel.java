@@ -150,7 +150,7 @@ public class TransactionsPanel extends JPanel {
                 String symbol = transaction.getCrypto().getSymbol();
                 double amount = transaction.getAmount();
                 double price = transaction.getCrypto().getPrice();
-                String transactionString = String.format("%s %.4f %s at $%.2f", action, amount, symbol, price);
+                String transactionString = String.format("%s %.4f %s at $%.3f", action, amount, symbol, price);
                 listModel.addElement(transactionString);
             }
         }

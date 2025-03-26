@@ -97,7 +97,7 @@ public class CryptoPanel extends JPanel {
         cryptoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         cryptoPrice = new JLabel();
         cryptoPrice.setFont(new Font("Arial", Font.PLAIN, 16));
-        cryptoPrice.setText("$" + String.format("%.2f", c.getPrice()));
+        cryptoPrice.setText("$" + String.format("%.3f", c.getPrice()));
         cryptoPrice.setAlignmentX(Component.CENTER_ALIGNMENT);
         
         priceChangeLabel = new JLabel();
@@ -182,19 +182,19 @@ public class CryptoPanel extends JPanel {
 
     private void updatePriceChangeLabel(double change) {
         if (change > 0) {
-            priceChangeLabel.setText("+" + String.format("%.2f", change) + "%");
+            priceChangeLabel.setText("+" + String.format("%.3f", change) + "%");
             priceChangeLabel.setForeground(new Color(46, 204, 113));
         } else if (change < 0) {
-            priceChangeLabel.setText(String.format("%.2f", change) + "%");
+            priceChangeLabel.setText(String.format("%.3f", change) + "%");
             priceChangeLabel.setForeground(new Color(231, 76, 60));
         } else {
-            priceChangeLabel.setText("0.00%");
+            priceChangeLabel.setText("0.000%");
             priceChangeLabel.setForeground(Color.GRAY);
         }
     }
 
     public void setCryptoPriceLabel(Double price) {
-        this.cryptoPrice.setText("$" + String.format("%.2f", price));
+        this.cryptoPrice.setText("$" + String.format("%.3f", price));
         updatePriceChangeLabel(crypto.calculateDailyPriceChange());
         addPricePoint(price);
     }
@@ -202,7 +202,7 @@ public class CryptoPanel extends JPanel {
     public void setCrypto(Crypto c) {
         this.crypto = c;
         this.cryptoLabel.setText(c.getSymbol());
-        this.cryptoPrice.setText("$" + String.format("%.2f", c.getPrice()));
+        this.cryptoPrice.setText("$" + String.format("%.3f", c.getPrice()));
         updatePriceChangeLabel(c.calculateDailyPriceChange());
         priceHistory.clear();
         priceHistory.add(c.getPrice());

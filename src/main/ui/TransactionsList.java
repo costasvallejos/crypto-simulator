@@ -31,7 +31,7 @@ public class TransactionsList {
         List<String> transactionStrings = new ArrayList<String>();
 
         for (Transaction t: transactionHistory.getAllTransactions()) {
-            String formattedTransaction = String.format("%s | %s %.2f", t.getCrypto().getSymbol(), t.getType(), 
+            String formattedTransaction = String.format("%s | %s %.3f", t.getCrypto().getSymbol(), t.getType(), 
                         t.getAmount());
             transactionStrings.add(formattedTransaction);         
         }
