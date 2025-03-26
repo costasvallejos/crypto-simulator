@@ -114,7 +114,6 @@ public class Setup {
     // EFFECTS: allow user to purchase X amounts of the stock
     public void handleSellCrypto(Crypto c) {
         int amount = cryptosPanel.chooseAmount();
-        account.sellCrypto(c, amount);
         Boolean success = account.sellCrypto(c, amount);
         if (success) {
             userAccountPanel.setFundsLabel(Double.toString(account.getBalance()));
