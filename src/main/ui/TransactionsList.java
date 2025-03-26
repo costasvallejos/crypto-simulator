@@ -18,6 +18,7 @@ public class TransactionsList {
     private DefaultListModel<String> data;
     private JScrollPane transactionsScrollPane;
  
+    // EFFECTS: Creates a new TransactionsList with the given setup and transaction panel
     public TransactionsList(Setup setup, TransactionsPanel tp, TransactionHistory transactionHistory) {
         data = new DefaultListModel<>();
         transactions = new JList<>(data);
@@ -25,6 +26,8 @@ public class TransactionsList {
         tp.add(transactionsScrollPane);
     }
  
+    // MODIFIES: this
+    // EFFECTS: Updates the transaction list with the new transaction history
     public void setTransactionHistoryList(TransactionHistory transactionHistory) {
         data.removeAllElements();
 
@@ -41,10 +44,14 @@ public class TransactionsList {
         }
     }
  
+    // MODIFIES: this
+    // EFFECTS: Adds a new transaction to the transaction list
     public void addTransaction(String transaction) {
         data.addElement(transaction);
     }
  
+    // MODIFIES: this
+    // EFFECTS: Filters the transaction list to show only transactions containing the given text
     public void filterTransactions(String text) {
         for (int i = 0; i < data.size(); i++) {
             if (!data.contains(text)) {

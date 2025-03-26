@@ -21,6 +21,7 @@ public class UserAccountPanel extends JPanel {
     private UserAccount userAccount;
     private JButton withdrawFundsButton;
 
+    // EFFECTS: Creates a new UserAccountPanel with the given setup and user account
     @SuppressWarnings("methodlength")
     public UserAccountPanel(Setup setup, UserAccount u) {
         
@@ -34,12 +35,10 @@ public class UserAccountPanel extends JPanel {
         this.userAccount = u;
         this.setup = setup;
         
-        // Title
         userAccountLabel = new JLabel("Account Overview");
         userAccountLabel.setFont(new Font("Arial", Font.BOLD, 20));
         userAccountLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         
-        // Account Info Panel
         JPanel accountInfoPanel = new JPanel();
         accountInfoPanel.setLayout(new GridLayout(3, 1, 0, 10));
         accountInfoPanel.setBackground(Color.WHITE);
@@ -68,7 +67,6 @@ public class UserAccountPanel extends JPanel {
         accountInfoPanel.add(profitPanel);
         accountInfoPanel.add(fundsPanel);
         
-        // Create and setup Add Funds button
         addFundsButton = new JButton("Add Funds");
         addFundsButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         addFundsButton.setMaximumSize(new Dimension(200, 35));
@@ -78,7 +76,6 @@ public class UserAccountPanel extends JPanel {
         addFundsButton.setOpaque(true);
         addFundsButton.addActionListener(e -> showAddFundsDialog());
 
-        // Create and setup Withdraw Funds button
         withdrawFundsButton = new JButton("Withdraw Funds");
         withdrawFundsButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         withdrawFundsButton.setMaximumSize(new Dimension(200, 35));
@@ -102,8 +99,11 @@ public class UserAccountPanel extends JPanel {
         setPreferredSize(new Dimension(USER_ACCOUNT_WIDTH, USER_ACCOUNT_HEIGHT));
     }
 
+    // REQUIRES: userAccount != null
+    // MODIFIES: userAccount, this
+    // EFFECTS: If a valid amount is entered, adds the funds to the account and updates the display.
+    // If an invalid amount is entered, shows an error message.
     @SuppressWarnings("methodlength")
-    // method
     private void showAddFundsDialog() {
         String input = JOptionPane.showInputDialog(this,
                 "Enter amount to add:",
@@ -134,6 +134,10 @@ public class UserAccountPanel extends JPanel {
         }
     }
 
+    // MODIFIES: userAccount, this
+    // EFFECTS: If a valid amount is entered and sufficient funds are available, withdraws the funds
+    // from the account and updates the display. If insufficient funds or invalid amount,
+    // shows an error message.
     @SuppressWarnings("methodlength")
     
     private void showWithdrawFundsDialog() {
@@ -173,10 +177,14 @@ public class UserAccountPanel extends JPanel {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: Updates the net worth label with the formatted value
     public void setNetWorthLabel(String netWorth) {
         this.netWorth.setText("Net Worth: $" + String.format("%.3f", Double.parseDouble(netWorth)));
     }
 
+    // MODIFIES: this
+    // EFFECTS: Updates the profit/loss label with the formatted value and appropriate color
     public void setProfitLabel(String profit) {
         double profitValue = Double.parseDouble(profit);
         if (profitValue > 0) {
@@ -191,14 +199,20 @@ public class UserAccountPanel extends JPanel {
         }
     }
  
+    // MODIFIES: this
+    // EFFECTS: Updates the available funds label with the formatted value
     public void setFundsLabel(String funds) {
         this.funds.setText("Available Funds: $" + String.format("%.3f", Double.parseDouble(funds)));
     }
 
+    // MODIFIES: transactionsPanel
+    // EFFECTS: Updates the transaction history display with the new history
     public void setTransactionHistoryList(TransactionHistory transactionHistory) {
         transactionsPanel.setTransactionHistoryList(transactionHistory);
     }
 
+    // MODIFIES: transactionsPanel
+    // EFFECTS: Adds the new transaction to the transaction history display
     public void addTransaction(String transaction) {
         transactionsPanel.addTransaction(transaction);
     }

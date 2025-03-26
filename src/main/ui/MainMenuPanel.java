@@ -33,7 +33,6 @@ public class MainMenuPanel extends JPanel {
         styleButton(save.getButton(), "Save", new Color(120, 120, 120));
         styleButton(reload.getButton(), "Reload", new Color(140, 140, 140));
         
-        // Add buttons to panel
         add(next.getButton());
         add(save.getButton());
         add(reload.getButton());
@@ -51,12 +50,11 @@ public class MainMenuPanel extends JPanel {
         button.setOpaque(true);
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
-        // Add hover effect
         button.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 button.setBackground(color.brighter());
             }
-            
+
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 button.setBackground(color);
             }

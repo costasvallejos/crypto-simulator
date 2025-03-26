@@ -85,7 +85,7 @@ public class Setup {
             c.setPrice(newPrice);
             cryptosPanel.getCryptoPanelList().get(i).setCryptoPriceLabel(newPrice);
         }
-        // Update UI with new values after all prices have changed
+        
         userAccountPanel.setNetWorthLabel(Double.toString(account.getTotalAccountValue()));
         userAccountPanel.setProfitLabel(Double.toString(account.getTotalGrowthInDollars()));
     }

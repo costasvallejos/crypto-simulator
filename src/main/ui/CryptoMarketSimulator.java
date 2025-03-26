@@ -4,6 +4,8 @@ import ui.Setup;
 import javax.swing.*;
 import java.awt.*;
 
+// The main application window that initializes and manages all UI components of the
+// cryptocurrency market simulator.
 public class CryptoMarketSimulator extends JFrame {
     public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     public static final int WIDTH = 1200;
@@ -13,6 +15,7 @@ public class CryptoMarketSimulator extends JFrame {
     private Setup setup;
     private MainMenuPanel mainMenuPanel;
 
+    // EFFECTS: Creates a new CryptoMarketSimulator window with all necessary components
     @SuppressWarnings("methodlength")
     public CryptoMarketSimulator() {
         super("Crypto Market Simulator");
@@ -29,7 +32,6 @@ public class CryptoMarketSimulator extends JFrame {
         setLayout(new BorderLayout(10, 10));
         getContentPane().setBackground(new Color(240, 240, 240));
         
-        // Add components with padding
         JPanel mainContent = new JPanel(new BorderLayout(10, 10));
         mainContent.setBackground(new Color(240, 240, 240));
         mainContent.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -48,26 +50,33 @@ public class CryptoMarketSimulator extends JFrame {
         setVisible(true);
     }
 
+     // MODIFIES: this
+    // EFFECTS: Displays an error message dialog with the given message
     public void showError(String s) {
         JOptionPane.showMessageDialog(this, s, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
+    // EFFECTS: Returns the user account panel
     public UserAccountPanel getUserAccountPanel() {
         return userAccountPanel;
     }
 
+    // EFFECTS: Returns the cryptos panel
     public CryptosPanel getCryptosPanel() {
         return cryptosPanel;
     }
 
+    // EFFECTS: Returns the main menu panel
     public MainMenuPanel getMainMenuPanel() {
         return mainMenuPanel;
     }
 
+    // EFFECTS: Returns the setup object
     public Setup getSetup() {
         return setup;
     }
 
+    // EFFECTS: Initializes and runs the application
     public static void main(String[] args) {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());

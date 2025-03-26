@@ -11,6 +11,7 @@ import java.util.List;
 import ui.tools.BuyButton;
 import ui.tools.SellButton;
 
+// A panel that displays individual cryptocurrency information
 public class CryptoPanel extends JPanel {
     
     private static JLabel cryptoLabel;
@@ -26,6 +27,7 @@ public class CryptoPanel extends JPanel {
     private List<Double> priceHistory;
     private JPanel chartPanel;
 
+    // EFFECTS: Creates a new CryptoPanel with the given cryptocurrency and setup
     @SuppressWarnings("methodlength")
     public CryptoPanel(CryptosPanel cp, Crypto c, int x, int y, Setup setup) {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -35,11 +37,9 @@ public class CryptoPanel extends JPanel {
         ));
         setBackground(Color.WHITE);
         
-        // Initialize price history
         priceHistory = new ArrayList<>();
         priceHistory.add(c.getPrice());
         
-        // Create chart panel
         chartPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -51,7 +51,6 @@ public class CryptoPanel extends JPanel {
                 int height = getHeight();
                 int padding = 10;
                 
-                // Draw background
                 g2d.setColor(Color.WHITE);
                 g2d.fillRect(0, 0, width, height);
                 
@@ -59,19 +58,16 @@ public class CryptoPanel extends JPanel {
                     return;
                 }
                 
-                // Calculate min and max prices
                 double minPrice = priceHistory.stream().mapToDouble(Double::doubleValue).min().orElse(0);
                 double maxPrice = priceHistory.stream().mapToDouble(Double::doubleValue).max().orElse(0);
                 double priceRange = maxPrice - minPrice;
                 
-                // Draw grid lines
                 g2d.setColor(new Color(240, 240, 240));
                 for (int i = 0; i <= 4; i++) {
                     int y = padding + (height - 2 * padding) * i / 4;
                     g2d.drawLine(padding, y, width - padding, y);
                 }
                 
-                // Draw price line
                 g2d.setColor(new Color(46, 204, 113));
                 g2d.setStroke(new BasicStroke(2));
                 
@@ -117,7 +113,6 @@ public class CryptoPanel extends JPanel {
         buyButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         buyButton.setFont(new Font("Arial", Font.BOLD, 14));
         
-        // Add hover effect to buy button
         buyButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 buyButton.setBackground(new Color(46, 204, 113).brighter());
@@ -140,7 +135,6 @@ public class CryptoPanel extends JPanel {
         sellButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         sellButton.setFont(new Font("Arial", Font.BOLD, 14));
         
-        // Add hover effect to sell button
         sellButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 sellButton.setBackground(new Color(231, 76, 60).brighter());
@@ -172,14 +166,20 @@ public class CryptoPanel extends JPanel {
         setLocation(x, y);
     }
 
+    // REQUIRES: price >= 0
+    // MODIFIES: this
+    // EFFECTS: Adds a new price point to the price history and updates the chart
     private void addPricePoint(double price) {
         priceHistory.add(price);
-        if (priceHistory.size() > 50) { // Keep last 50 points
+        if (priceHistory.size() > 50) { 
             priceHistory.remove(0);
         }
         chartPanel.repaint();
     }
 
+    // REQUIRES: change is a valid price change percentage
+    // MODIFIES: this
+    // EFFECTS: Updates the price change label with the formatted value and appropriate color
     private void updatePriceChangeLabel(double change) {
         if (change > 0) {
             priceChangeLabel.setText("+" + String.format("%.3f", change) + "%");
@@ -193,12 +193,17 @@ public class CryptoPanel extends JPanel {
         }
     }
 
+     // REQUIRES: price >= 0
+    // MODIFIES: this
+    // EFFECTS: Updates the crypto price label and chart with the new price
     public void setCryptoPriceLabel(Double price) {
         this.cryptoPrice.setText("$" + String.format("%.3f", price));
         updatePriceChangeLabel(crypto.calculateDailyPriceChange());
         addPricePoint(price);
     }
 
+    // MODIFIES: this
+    // EFFECTS: Updates the panel with the new cryptocurrency data
     public void setCrypto(Crypto c) {
         this.crypto = c;
         this.cryptoLabel.setText(c.getSymbol());
@@ -209,6 +214,7 @@ public class CryptoPanel extends JPanel {
         chartPanel.repaint();
     }
 
+    // EFFECTS: Returns the cryptocurrency displayed in this panel
     public Crypto getCrypto() {
         return crypto;
     }
