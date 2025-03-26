@@ -11,22 +11,25 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 
-public class SellButton extends JButton {
+public class SellButton implements ActionListener {
 
     private Setup setup;
-    private Crypto crypto;
-    private CryptoPanel cp;
+    private static JButton sell;
+    private CryptoPanel cryptoPanel;
 
     public SellButton(Setup setup, CryptoPanel cp) {
-        super("Sell");
+        sell = new JButton("Sell");
+        sell.addActionListener(this);
         this.setup = setup;
-        this.cp = cp;
-        this.crypto = cp.getCrypto();
-        
-        addActionListener(e -> {
-            crypto = cp.getCrypto();
-            setup.handleSellCrypto(crypto);
-            System.out.println("tried to sell " + crypto.getSymbol());
-        });
+        this.cryptoPanel = cp;
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        setup.handleSellCrypto(cryptoPanel.getCrypto());
+        System.out.println("sell");
+    }
+
+    public JButton getButton() {
+        return sell;
     }
 }

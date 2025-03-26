@@ -16,15 +16,18 @@ public class SaveButton implements ActionListener {
     private static JButton save;
 
     public SaveButton(Setup setup, MainMenuPanel mp) {
-        save = new JButton("save");
+        save = new JButton("Save");
         save.addActionListener(this);
-        mp.add(save);
         this.setup = setup;
     }
 
     public void actionPerformed(ActionEvent e) {
         setup.handleSave();
-        System.out.println("saved status");
+        System.out.println("save");
+    }
+
+    public JButton getButton() {
+        return save;
     }
 }
 

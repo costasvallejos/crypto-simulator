@@ -16,14 +16,17 @@ public class ReloadButton implements ActionListener {
     private static JButton reload;
 
     public ReloadButton(Setup setup, MainMenuPanel mp) {
-        reload = new JButton("reload");
+        reload = new JButton("Reload");
         reload.addActionListener(this);
-        mp.add(reload);
         this.setup = setup;
     }
 
     public void actionPerformed(ActionEvent e) {
         setup.handleReload();
-        System.out.println("reloaded status");
+        System.out.println("reload");
+    }
+
+    public JButton getButton() {
+        return reload;
     }
 }

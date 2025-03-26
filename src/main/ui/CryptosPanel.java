@@ -19,11 +19,25 @@ public class CryptosPanel extends JPanel {
     private List<CryptoPanel> cpList;
     private AmountDialog amountChooser;
     private CryptoMarketSimulator cms;
+    private JPanel gridPanel;
 
     public CryptosPanel(Setup setup, CryptoMarket cryptos, CryptoMarketSimulator cms) {
-        setBorder(BorderFactory.createLineBorder(Color.black));
-        cryptosLabel = new JLabel("cryptos");
-        add(cryptosLabel, BorderLayout.NORTH);
+        setLayout(new BorderLayout(0, 10));
+        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        setBackground(new Color(240, 240, 240));
+        
+        // Title panel
+        JPanel titlePanel = new JPanel();
+        titlePanel.setBackground(new Color(240, 240, 240));
+        cryptosLabel = new JLabel("Cryptocurrencies");
+        cryptosLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titlePanel.add(cryptosLabel);
+        add(titlePanel, BorderLayout.NORTH);
+        
+        // Grid panel for crypto panels
+        gridPanel = new JPanel(new GridLayout(2, 4, 10, 10));
+        gridPanel.setBackground(new Color(240, 240, 240));
+        add(gridPanel, BorderLayout.CENTER);
         setPreferredSize(new Dimension(CRYPTOS_WIDTH, CRYPTOS_HEIGHT));
         this.setup = setup;
         this.cryptos = cryptos;
@@ -34,10 +48,8 @@ public class CryptosPanel extends JPanel {
  
     public void makeCryptoPanels() {
         for (int i = 0; i < cryptos.getCryptoCount(); i++) {
-            int x = (i % 3) * 200;
-            int y = i * 200;
-            CryptoPanel cp = new CryptoPanel(this, cryptos.getCryptoByIndex(i), x, y, setup);
-            add(cp);
+            CryptoPanel cp = new CryptoPanel(this, cryptos.getCryptoByIndex(i), 0, 0, setup);
+            gridPanel.add(cp);
             cpList.add(cp);
         }
     }

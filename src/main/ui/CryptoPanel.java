@@ -106,20 +106,50 @@ public class CryptoPanel extends JPanel {
         priceChangeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         
         buy = new BuyButton(setup, this);
-        buy.setAlignmentX(Component.CENTER_ALIGNMENT);
-        buy.setMaximumSize(new Dimension(150, 30));
-        buy.setBackground(new Color(46, 204, 113));
-        buy.setForeground(Color.BLACK);
-        buy.setFocusPainted(false);
-        buy.setOpaque(true);
+        JButton buyButton = buy.getButton();
+        buyButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        buyButton.setMaximumSize(new Dimension(150, 35));
+        buyButton.setBackground(new Color(46, 204, 113));
+        buyButton.setForeground(Color.WHITE);
+        buyButton.setFocusPainted(false);
+        buyButton.setBorderPainted(false);
+        buyButton.setOpaque(true);
+        buyButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        buyButton.setFont(new Font("Arial", Font.BOLD, 14));
+        
+        // Add hover effect to buy button
+        buyButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                buyButton.setBackground(new Color(46, 204, 113).brighter());
+            }
+            
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                buyButton.setBackground(new Color(46, 204, 113));
+            }
+        });
         
         sell = new SellButton(setup, this);
-        sell.setAlignmentX(Component.CENTER_ALIGNMENT);
-        sell.setMaximumSize(new Dimension(150, 30));
-        sell.setBackground(new Color(231, 76, 60));
-        buy.setForeground(Color.BLACK);
-        sell.setFocusPainted(false);
-        sell.setOpaque(true);
+        JButton sellButton = sell.getButton();
+        sellButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        sellButton.setMaximumSize(new Dimension(150, 35));
+        sellButton.setBackground(new Color(231, 76, 60));
+        sellButton.setForeground(Color.WHITE);
+        sellButton.setFocusPainted(false);
+        sellButton.setBorderPainted(false);
+        sellButton.setOpaque(true);
+        sellButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        sellButton.setFont(new Font("Arial", Font.BOLD, 14));
+        
+        // Add hover effect to sell button
+        sellButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                sellButton.setBackground(new Color(231, 76, 60).brighter());
+            }
+            
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                sellButton.setBackground(new Color(231, 76, 60));
+            }
+        });
 
         this.setup = setup;
         this.crypto = c;
@@ -134,9 +164,9 @@ public class CryptoPanel extends JPanel {
         add(Box.createVerticalStrut(5));
         add(chartPanel);
         add(Box.createVerticalStrut(15));
-        add(buy);
+        add(buyButton);
         add(Box.createVerticalStrut(5));
-        add(sell);
+        add(sellButton);
         
         setPreferredSize(new Dimension(CRYPTO_WIDTH, CRYPTO_HEIGHT));
         setLocation(x, y);
