@@ -3,7 +3,6 @@ package ui;
 import model.Crypto;
 import model.CryptoMarket;
 import ui.Setup;
-import ui.tools.AmountDialog;
  
 import javax.swing.*;
 import java.awt.*;
@@ -19,7 +18,6 @@ public class CryptosPanel extends JPanel {
     public static final int CRYPTOS_WIDTH = (int) (CryptoMarketSimulator.WIDTH * 600);
     public static final int CRYPTOS_HEIGHT = (int) (CryptoMarketSimulator.HEIGHT * 700);
     private List<CryptoPanel> cpList;
-    private AmountDialog amountChooser;
     private CryptoMarketSimulator cms;
     private JPanel gridPanel;
 
