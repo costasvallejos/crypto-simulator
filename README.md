@@ -24,3 +24,15 @@ Additionally, since cryptocurrency is a rapidly growing asset class and an area 
 - As a user, I want to view a list of my past transactions.  
 - As a user, when I select the quit option within the simulator, I want to be asked to save the current state of all parts of the simulation to a file and have the option to do so or not.
 - As a user, when I start the application, I want to be asked if I want to load the simulation from the last time it was saved and choose to either do so or start a new simulation from scratch.
+
+## Instructions for End User
+
+- You can generate the first required action related to the user story "adding multiple Xs to a Y" by clicking either the "Buy" or "Sell" button on any cryptocurrency panel in the main window.
+
+- You can generate the second required action related to the user story "adding multiple Xs to a Y" by using the filter buttons in the transactions panel to filter your transaction history by specific cryptocurrencies.
+
+- You can locate my visual component by looking at the main window of the application, which displays a grid of cryptocurrency panels, each with a graph of their recent price trends.
+
+- You can save the state of my application by clicking the "Save" button at the bottom of the main window.
+
+- You can reload the state of my application by clicking the "Reload" button at the bottom of the main window.

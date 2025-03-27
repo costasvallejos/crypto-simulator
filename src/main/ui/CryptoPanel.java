@@ -1,11 +1,9 @@
 package ui;
 
 import model.Crypto;
-import ui.Setup;
  
 import javax.swing.*;
 import java.awt.*;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import ui.tools.BuyButton;

@@ -1,6 +1,5 @@
 package ui;
 
-import ui.Setup;
 import javax.swing.*;
 import java.awt.*;
 
