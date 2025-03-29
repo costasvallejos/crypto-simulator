@@ -10,10 +10,14 @@ import java.util.ArrayList;
 public class TransactionHistory {
     
     private List<Transaction> transactions;
+    private EventLog eventLog;
+    private String lastSelectedFilter;
 
     // EFFECTS: initializes an empty transaction history
     public TransactionHistory() {
         transactions = new ArrayList<>();
+        eventLog = EventLog.getInstance();
+        lastSelectedFilter = "All Cryptocurrencies";
     }
 
     // MODIFIES: this
@@ -30,6 +34,27 @@ public class TransactionHistory {
     // EFFECTS: returns a list of all transactions in the order they were added
     public List<Transaction> getAllTransactions() {
         return transactions;
+    }
+
+    // EFFECTS: returns a filtered list of transactions for the given cryptocurrency symbol
+    public List<Transaction> getFilteredTransactions(String symbol) {
+        List<Transaction> filteredTransactions = new ArrayList<>();
+        int count = 0;
+        
+        for (Transaction transaction : transactions) {
+            if (symbol.equals("All Cryptocurrencies") || transaction.getCrypto().getSymbol().equals(symbol)) {
+                filteredTransactions.add(transaction);
+                count++;
+            }
+        }
+        
+        // Only log if the filter selection has changed
+        if (!symbol.equals(lastSelectedFilter)) {
+            eventLog.logEvent(new Event("Filtered transactions to show " + count + " transactions for " + symbol));
+            lastSelectedFilter = symbol;
+        }
+        
+        return filteredTransactions;
     }
 
     public Transaction getTransaction(int index) {
