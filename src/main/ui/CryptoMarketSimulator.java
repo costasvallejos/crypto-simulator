@@ -2,6 +2,9 @@ package ui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import model.EventLog;
 
 // The main application window that initializes and manages all UI components of the
 // cryptocurrency market simulator.
@@ -45,6 +48,18 @@ public class CryptoMarketSimulator extends JFrame {
         setSize(WIDTH, HEIGHT);
         setMinimumSize(new Dimension(1000, 600));
         setResizable(true);
+
+
+        // Add window listener to print event log when closing
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                EventLog el = EventLog.getInstance();
+                for (model.Event next : el) {
+                    System.out.println(next.toString());
+                }
+            }
+        });
 
         setVisible(true);
     }

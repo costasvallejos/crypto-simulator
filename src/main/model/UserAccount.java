@@ -17,6 +17,7 @@ public class UserAccount implements Writeable {
     private double userInvestment;
     private Holdings holdings;
     private TransactionHistory transactionHistory;
+    private EventLog eventLog;
     
     // EFFECTS: initializes a new user account with given starting balance, empty transaction history, no holdings
     public UserAccount(double startingBalance) {
@@ -25,6 +26,7 @@ public class UserAccount implements Writeable {
         this.userInvestment = startingBalance;
         this.holdings = new Holdings();
         this.transactionHistory = new TransactionHistory();
+        this.eventLog = EventLog.getInstance();
     }
 
     // REQUIRES: amount > 0
@@ -61,6 +63,8 @@ public class UserAccount implements Writeable {
             Holding holding = new Holding(crypto, amount); 
             holdings.addHolding(holding); 
             transactionHistory.addTransaction(new Transaction(crypto, amount, "buy"));
+            eventLog.logEvent(new Event("Bought " + amount + " " + crypto.getSymbol() 
+                    + " at $" + String.format("%.2f", crypto.getPrice())));
             return true;
         }
 
@@ -87,6 +91,9 @@ public class UserAccount implements Writeable {
         }
 
         transactionHistory.addTransaction(new Transaction(crypto, amount, "sell"));
+        eventLog.logEvent(new Event("Sold " + amount + " " + crypto.getSymbol() 
+                + " at $" + String.format("%.2f", crypto.getPrice())));
+
         return true;
     }
 
