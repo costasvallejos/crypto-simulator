@@ -39,27 +39,38 @@ Additionally, since cryptocurrency is a rapidly growing asset class and an area 
 
 ## Phase 4: Task 2
 
-Sun Mar 30 17:48:55 PDT 2025
-Bought 2.0 DOT at $6.18
-Sun Mar 30 17:49:16 PDT 2025
-Filtered transactions to show 1 transactions for DOT
-Sun Mar 30 17:49:24 PDT 2025
-Bought 4.0 SOL at $118.89
-Sun Mar 30 17:49:29 PDT 2025
-Bought 3.0 SOL at $118.44
-Sun Mar 30 17:49:32 PDT 2025
-Filtered transactions to show 2 transactions for SOL
-Sun Mar 30 17:50:05 PDT 2025
-Filtered transactions to show 3 transactions for All Cryptocurrencies
-Sun Mar 30 17:50:14 PDT 2025
-Bought 10.0 AVAX at $29.45
-Sun Mar 30 17:50:16 PDT 2025
-Sold 4.0 AVAX at $29.45
-Sun Mar 30 17:50:19 PDT 2025
-Filtered transactions to show 2 transactions for SOL
-Sun Mar 30 17:50:25 PDT 2025
-Sold 3.0 SOL at $116.72
-Sun Mar 30 17:50:27 PDT 2025
+Sun Mar 30 17:48:55 PDT 2025  
+Bought 2.0 DOT at $6.18  
+
+Sun Mar 30 17:49:16 PDT 2025  
+Filtered transactions to show 1 transaction for DOT  
+
+Sun Mar 30 17:49:24 PDT 2025  
+Bought 4.0 SOL at $118.89  
+
+Sun Mar 30 17:49:29 PDT 2025  
+Bought 3.0 SOL at $118.44  
+
+Sun Mar 30 17:49:32 PDT 2025  
+Filtered transactions to show 2 transactions for SOL  
+
+Sun Mar 30 17:50:05 PDT 2025  
+Filtered transactions to show 3 transactions for All Cryptocurrencies  
+
+Sun Mar 30 17:50:14 PDT 2025  
+Bought 10.0 AVAX at $29.45  
+
+Sun Mar 30 17:50:16 PDT 2025  
+Sold 4.0 AVAX at $29.45  
+
+Sun Mar 30 17:50:19 PDT 2025  
+Filtered transactions to show 2 transactions for SOL  
+
+Sun Mar 30 17:50:25 PDT 2025  
+Sold 3.0 SOL at $116.72  
+
+Sun Mar 30 17:50:27 PDT 2025  
+Filtered transactions to show 6 transactions for All Cryptocurrencies  
 
 ## Phase 4: Task 3
 
