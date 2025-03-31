@@ -36,3 +36,9 @@ Additionally, since cryptocurrency is a rapidly growing asset class and an area 
 - You can save the state of my application by clicking the "Save" button at the bottom of the main window.
 
 - You can reload the state of my application by clicking the "Reload" button at the bottom of the main window.
+
+## Phase 4: Task 3
+
+An area for improvement is the tools package, where several components share similar functionality. Many of our panels and buttons perform common tasks, such as updating displays and handling user input. By introducing a shared interface or abstract class for these components, we can reduce code duplication and make the codebase easier to maintain.
+
+Additionally, the `CryptoPanel` class could benefit from better separation of concerns. Currently, it handles both the display of cryptocurrency information and the drawing of price charts. We could have created a separate `PriceChartPanel` class to handle the chart drawing functionality. This would also make it easier to modify the chart display or add different types of visualizations in the future.
